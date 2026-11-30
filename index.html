@@ -525,6 +525,11 @@ html{scroll-padding-top:24px}
 .dd-side::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,11,16,0) 0%,rgba(7,11,16,.1) 45%,rgba(7,11,16,.85) 100%);z-index:0;pointer-events:none}
 .dd-side>*{position:relative;z-index:1}
 @media(max-width:900px){.dd-side{background:#111723 url(img/night.webp) -18px -26px/auto 122% no-repeat;min-height:0}.dd-side::before{background:linear-gradient(90deg,rgba(7,11,16,.75) 0%,rgba(7,11,16,.45) 60%,rgba(7,11,16,0) 100%)}}
+/* brain overlay: fainter network so the copy reads clearly */
+.bx.on .bx-net{opacity:.38}
+.bx-net line{opacity:.35}
+.bx.on .bx-net circle{opacity:.5}
+.bxa-txt h2{font-size:clamp(34px,4vw,56px)!important;line-height:1.05!important;text-wrap:balance}
 </style><script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Tambora Technologies","alternateName":"Tambora","url":"https://flytambora.com/","logo":"https://flytambora.com/favicon.svg","description":"Tambora Technologies builds autonomous drones and AI for essential services in South Africa: medical, security and firefighting.","address":{"@type":"PostalAddress","addressCountry":"ZA"},
 "subOrganization":[{"@type":"Organization","name":"Tambora Medical","url":"https://medical.flytambora.com/"},{"@type":"Organization","name":"Tambora Firefighting","url":"https://fire.flytambora.com/"},{"@type":"Organization","name":"Sagwic","url":"https://sagwic.com/","description":"Tambora's talent scout for engineers and builders."}],
@@ -747,42 +752,42 @@ html{scroll-padding-top:24px}
   <div class="bxa">
    <figure class="bxa-fig"><img src="img/brain.png" alt="TamboraAI, shown as a glowing blue brain" width="1150" height="950"></figure>
    <div class="bxa-txt">
-    <span class="bxa-k">TAMBORA-AI · The brain</span>
-    <h2>You'll never see it.<br><b>That's the point.</b></h2>
-    <p class="bxa-lead">No one looks at the brain when someone saves their life. They see the paramedic arrive, the fire put out, the guard who got there in time. TamboraAI works the same way. It's never the face of what we do. It's the reason any of it works.</p>
+    <span class="bxa-k">TamboraAI · The platform</span>
+    <h2>Intelligence that sees, understands and responds.</h2>
+    <p class="bxa-lead">TamboraAI is the software platform behind every Tambora service. It turns live video from our drones and connected cameras into verified, actionable intelligence, so responders act sooner and partners understand their environment at all times.</p>
    </div>
   </div>
   <div class="bxb">
-   <span class="bxa-k">What it does</span>
-   <p>TamboraAI is the intelligence that runs every Tambora drone. It processes live video from the air and turns it into decisions, in real time.</p>
-   <p>It <b>detects</b> what's on the ground: vehicles, people, smoke, fire and changes in a scene. It <b>understands its surroundings</b>, mapping the area it patrols and learning what normal looks like, so unusual activity stands out immediately. It <b>reacts</b> to what it finds: it flags incidents, assesses how serious they are, holds the drone over the scene and alerts the right responders with a live feed. And it <b>navigates safely</b>, flying its route, avoiding obstacles and returning to its dock on its own.</p>
+   <span class="bxa-k">How it helps</span>
+   <p>Most camera networks record far more than any team can review. TamboraAI closes that gap. It analyses every frame in real time, recognises what matters, and routes it to the right people with the context they need to act.</p>
+   <p>The result is not more footage, but fewer blind spots: faster response when an incident occurs, and a clear, continuous picture of activity when nothing does.</p>
+  </div>
+  <div class="bxc">
+   <div class="trait"><span class="t">Computer vision</span><h3>Real-time detection.</h3><p>Identifies people, vehicles, smoke, fire and unusual behaviour in every frame, day and night.</p></div>
+   <div class="trait"><span class="t">Camera integration</span><h3>Works with existing networks.</h3><p>Connects CCTV, perimeter and vehicle cameras alongside our drones, without replacing what is already installed.</p></div>
+   <div class="trait"><span class="t">Context</span><h3>Knows what normal looks like.</h3><p>Learns the baseline of every site, so genuine anomalies stand out and false alarms fall away.</p></div>
+   <div class="trait"><span class="t">Autonomous flight</span><h3>Flies with precision.</h3><p>Plans its route, avoids obstacles and returns to its dock independently, under licensed supervision.</p></div>
+   <div class="trait"><span class="t">Response</span><h3>Verified, then routed.</h3><p>Assesses each event, confirms it, and alerts the right responder with live video and an exact location.</p></div>
+   <div class="trait"><span class="t">Reporting</span><h3>Intelligence, not just alerts.</h3><p>Delivers a structured weekly report on incidents, activity and emerging patterns for every partner.</p></div>
   </div>
   <div class="bxb two">
    <div>
-    <span class="bxa-k">One brain, every service</span>
-    <p>We're building TamboraAI as one brain for every service we run. Medical, security and firefighting each ask different questions of the ground below: is someone where they shouldn't be, has a car stopped in a live lane, is that haze or smoke? Underneath, the skills are the same: see clearly, understand the scene and act quickly.</p>
-    <p>That's why one platform makes sense. What the brain learns watching a highway at night can sharpen how it reads a building site at night, and every new service makes the whole network more capable.</p>
+    <span class="bxa-k">One platform, every service</span>
+    <p>Medical, security and firefighting ask different questions of the same scene. TamboraAI answers all of them on a single platform, so every capability built for one service strengthens the others.</p>
+    <p>What the system learns on a highway at night sharpens how it reads an estate perimeter. Capability scales across services without duplication.</p>
    </div>
    <div>
-    <span class="bxa-k">Built for South Africa</span>
-    <p>TamboraAI is trained for the places it will actually fly: our highways, our townships and suburbs, our light, our weather and our fire seasons. A model trained somewhere else doesn't know what a taxi rank at 6 a.m. looks like, or how a veld fire moves in the wind.</p>
-    <p>Every patrol adds to that knowledge. The more our drones fly, the better the brain understands the areas it serves.</p>
+    <span class="bxa-k">Engineered for South Africa</span>
+    <p>TamboraAI is trained on the environments it serves: our highways, suburbs and townships, our light, our weather and our fire seasons. Models trained elsewhere do not recognise these conditions.</p>
+    <p>Ours improves with every patrol, every connected camera and every incident it helps resolve.</p>
    </div>
   </div>
-  <div class="bxc">
-   <div class="trait"><span class="n">01</span><span class="t">Sees</span><h3>Eyes that never blink.</h3><p>Reads the ground from the air: people, vehicles, smoke and the one thing it's looking for.</p></div>
-   <div class="trait"><span class="n">02</span><span class="t">Reflexes</span><h3>Flies without thinking.</h3><p>Holds steady in the wind, steers round what's in the way and lands home on its own.</p></div>
-   <div class="trait"><span class="n">03</span><span class="t">Remembers</span><h3>Knows what normal looks like.</h3><p>Learns every site it flies, so it spots the moment something's out of place.</p></div>
-   <div class="trait"><span class="n">04</span><span class="t">Decides</span><h3>Thinks before it acts.</h3><p>Chooses where to fly, what matters and when a human needs to step in.</p></div>
-   <div class="trait"><span class="n">05</span><span class="t">Talks</span><h3>Speaks your language.</h3><p>Reports back to the people on the ground in plain words, not code.</p></div>
-   <div class="trait"><span class="n">06</span><span class="t">Learns</span><h3>Gets sharper every flight.</h3><p>What one drone learns today, every drone knows tomorrow.</p></div>
-  </div>
   <div class="bxb">
-   <span class="bxa-k">Built to be trusted</span>
-   <p>A brain this capable has to know its limits. Every Tambora flight is supervised by licensed remote pilots who can take control at any moment, and any decision that carries real risk is handed to a person. TamboraAI is there to give responders better information, faster. It isn't there to replace them.</p>
-   <p>It's also built to respect the people below. Anyone and anything that isn't part of an incident is blurred, footage is only shared with the people who need it to respond, and the way we handle data is designed around South Africa's privacy law, POPIA. Trust is earned one flight at a time, and we intend to earn it.</p>
+   <span class="bxa-k">Governance and oversight</span>
+   <p>Autonomy without accountability is not an option. Licensed remote pilots supervise every flight and can intervene at any moment, and every high-risk decision is made by a person. TamboraAI exists to give responders better information, sooner, not to replace their judgement.</p>
+   <p>Privacy is designed in from the start. People and property not involved in an incident are blurred, footage is shared only with those who need it to respond, and data handling is built around South Africa’s privacy law, POPIA.</p>
   </div>
-  <p class="br-sum">One brain. Every drone. Smarter with every flight.</p>
+  <p class="br-sum">One platform. Every camera. Smarter with every flight.</p>
  </div>
 </section>
 </div>

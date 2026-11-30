@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tambora · Drones for essential services</title>
-<meta name="description" content="Tambora builds autonomous drones for essential services, starting with security. Free demo day in Cape Town on 22 April 2027.">
+<meta name="description" content="Tambora builds autonomous drones and the AI software inside them, for emergency response and round-the-clock awareness in South Africa. First public demo day in Cape Town, October 2027.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tambora">
 <meta property="og:title" content="Tambora">
@@ -443,6 +443,54 @@ html{scroll-padding-top:24px}
 @keyframes smoke{0%{transform:translate(0,0) scale(.6);opacity:0}20%{opacity:1}100%{transform:translate(30px,-90px) scale(1.9);opacity:0}}
 .card.fire .k,.card.fire .lm-solid,.card.fire .sum{position:relative;z-index:1}
 @media (prefers-reduced-motion:reduce){.ridge .fline,.flame-glow,.smoke{animation:none}}
+
+.mstate{font-size:clamp(26px,3.2vw,40px);line-height:1.2;letter-spacing:-.02em;font-weight:500;color:var(--s1);max-width:760px;margin:18px auto 14px;text-wrap:balance}
+/* v2: scan video, why software, demo card */
+.nk{display:inline-block;font:600 12px "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#7FB8FF}
+.see{background:#070B10;color:#fff;padding:110px 32px}
+.see-top{max-width:1180px;margin:0 auto 44px;display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.see h2{font-size:clamp(44px,6vw,72px);letter-spacing:-.035em;line-height:1;margin:14px 0 0;font-weight:600}.see h2 b{color:#5FB4FF;font-weight:600}
+.see-top p{max-width:420px;color:rgba(255,255,255,.68);font-size:17px;margin:0}
+.see-frame{max-width:1180px;margin:0 auto;border-radius:24px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,.12);background:#000;aspect-ratio:16/8}
+.see-frame video{display:block;width:100%;height:100%;object-fit:cover}
+.hud{position:absolute;inset:0;pointer-events:none}
+.hud .c{position:absolute;width:40px;height:40px;border:2px solid rgba(255,255,255,.6)}
+.hud .tl{top:28px;left:28px;border-right:0;border-bottom:0}.hud .tr{top:28px;right:28px;border-left:0;border-bottom:0}.hud .bl{bottom:28px;left:28px;border-right:0;border-top:0}.hud .br{bottom:28px;right:28px;border-left:0;border-top:0}
+.hud .lbl{position:absolute;top:36px;right:84px;font:600 12px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#fff;display:flex;gap:8px;align-items:center;background:rgba(7,11,16,.5);padding:6px 12px;border-radius:999px}
+.hud .lbl i{width:8px;height:8px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 10px #ff3b3b}
+.scanl{position:absolute;left:0;right:0;height:2px;top:0;background:linear-gradient(90deg,transparent,#5FB4FF,transparent);box-shadow:0 0 18px #5FB4FF;opacity:.6;animation:scan 5s linear infinite}
+@keyframes scan{from{top:0}to{top:100%}}
+.see-tabs{max-width:1180px;margin:22px auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.see-tabs .tab{all:unset;cursor:pointer;border-top:2px solid rgba(255,255,255,.15);padding-top:14px;color:rgba(255,255,255,.55);font-size:15px;line-height:1.5;transition:border-color .3s,color .3s}
+.see-tabs .tab b{display:block;color:#fff;font-size:17px;margin-bottom:4px}
+.see-tabs .tab.on{border-color:#F2B705}.see-tabs .tab.on b{color:#F2B705}
+.see-tabs .tab:focus-visible{outline:2px solid #5FB4FF;outline-offset:4px}
+.ed{background:#070B10;color:#fff;padding:120px 32px 110px}
+.ed-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1.15fr;gap:80px;align-items:start}
+.ed h2{font-size:clamp(40px,5vw,60px);line-height:1.02;letter-spacing:-.035em;margin:16px 0 0;font-weight:600}.ed h2 b{color:#5FB4FF;font-weight:600}
+.ed-copy p{font-size:18px;line-height:1.7;color:rgba(255,255,255,.68);margin:0 0 22px}
+.ed-copy p:first-child{font-size:22px;line-height:1.55;color:#fff}
+.steps{max-width:1180px;margin:64px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.step{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:32px}
+.step .n{font:700 13px "JetBrains Mono",monospace;color:#5FB4FF;letter-spacing:.12em}
+.step h3{font-size:26px;letter-spacing:-.02em;margin:14px 0 12px;color:#fff}
+.step p{font-size:16px;line-height:1.65;color:rgba(255,255,255,.62);margin:0}
+.step .src{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}.step .src span{font:600 11px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 10px;color:rgba(255,255,255,.55)}
+.cdw{background:var(--paper);padding:100px 32px 0}
+.cd{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:auto 1fr auto;gap:48px;align-items:center;background:#fff;border-radius:24px;padding:40px 48px;box-shadow:0 20px 60px rgba(11,17,24,.08)}
+.cd .nk{color:var(--s1)}
+.cd .cal{width:150px;border-radius:16px;overflow:hidden;text-align:center;border:1px solid var(--rule)}.cd .cal span{display:block;background:#0B1118;color:#fff;font:600 13px "JetBrains Mono",monospace;letter-spacing:.16em;padding:8px}.cd .cal b{display:block;font-size:64px;line-height:1.3;letter-spacing:-.04em}.cd .cal small{display:block;padding-bottom:10px;color:var(--mute);font-size:13px}
+.cd h3{font-size:40px;letter-spacing:-.03em;margin:6px 0 8px;line-height:1.05}.cd p{margin:0;color:var(--body)}
+.cd-b{background:#0B1118;color:#fff;border-radius:999px;padding:16px 26px;font-weight:600;white-space:nowrap;text-decoration:none}
+@media(max-width:900px){
+ .see,.ed{padding:80px 20px}.see-top{flex-direction:column;align-items:flex-start;gap:18px}
+ .see-frame{aspect-ratio:4/3;border-radius:18px}.hud .c{width:26px;height:26px}.hud .lbl{right:20px;top:20px;font-size:10px}
+ .see-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ed-in{grid-template-columns:minmax(0,1fr);gap:28px}.ed-copy p:first-child{font-size:19px}.ed-copy p{font-size:16px}
+ .steps{grid-template-columns:minmax(0,1fr);margin-top:40px}.step{padding:24px}
+ .cdw{padding:70px 20px 0}.cd{grid-template-columns:minmax(0,1fr);gap:20px;padding:28px;text-align:left}.cd .cal{width:120px}.cd .cal b{font-size:48px}.cd h3{font-size:30px}.cd-b{justify-self:start}
+}
+@media (prefers-reduced-motion:reduce){.scanl{animation:none;display:none}}
 </style><script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Tambora Technologies","alternateName":"Tambora","url":"https://flytambora.com/","logo":"https://flytambora.com/favicon.svg","description":"Tambora Technologies builds autonomous drones and AI for essential services in South Africa: medical, security and firefighting.","address":{"@type":"PostalAddress","addressCountry":"ZA"},
 "subOrganization":[{"@type":"Organization","name":"Tambora Medical","url":"https://medical.flytambora.com/"},{"@type":"Organization","name":"Tambora Firefighting","url":"https://fire.flytambora.com/"},{"@type":"Organization","name":"Sagwic","url":"https://sagwic.com/","description":"Tambora's talent scout for engineers and builders."}],
@@ -472,12 +520,12 @@ html{scroll-padding-top:24px}
   </header>
  </div>
  <div class="tz-title">
-  <span class="tz-k"><i></i>Medical · Security · Firefighting</span>
-  <h1>Help from<br>above.</h1>
-  <div class="tz-sub"><b>Tambora Technologies</b> builds autonomous drones that get to emergencies first, so help arrives sooner.</div>
+  <span class="tz-k"><i></i>Autonomy software · Medical · Security · Fire</span>
+  <h1>Eyes from<br>above.</h1>
+  <div class="tz-sub"><b>Tambora Technologies</b> develops the software that enables cameras to detect emergencies and dispatch help autonomously.</div>
  </div>
  <div class="tz-cta">
-  <a class="btn big hero-cta" href="#join"><i class="live" aria-hidden="true"></i><span>Join the community</span><span class="arr" aria-hidden="true">→</span></a>
+  <a class="btn big hero-cta" href="#demo"><i class="live" aria-hidden="true"></i><span>Join the community</span><span class="arr" aria-hidden="true">→</span></a>
  </div>
 </section>
 
@@ -486,9 +534,27 @@ html{scroll-padding-top:24px}
  <div class="w pn-in">
   <span class="soon-p rv" style="margin:0 0 -4px">Launching soon</span>
   <span class="tag all rv"><span class="tm"><svg viewBox="22 34 156 142"><path d="M22 34H93V176H67V62H22Z M107 34H178V62H133V176H107Z"/></svg><b><i></i><i></i><i></i><i></i></b></span>Why we exist</span>
-  <h2 class="rv">Autonomy for<br>essential services.</h2>
-  <p class="lead rv">When something goes wrong, help is minutes away. Those minutes matter. Our drones are already in the air.</p>
+  <h2 class="rv">Automating<br>public response.</h2>
+  <p class="lead rv">Cameras already cover South Africa’s roads, mountains and neighbourhoods, yet no team can monitor them all. TamboraAI does, and alerts responders the moment an incident occurs.</p>
   <div class="pn-bar rv"><i></i><i></i><i></i><i></i></div>
+ </div>
+</section>
+
+<!-- 2b. WHAT IT SEES (scan video) -->
+<section class="see" id="sees">
+ <div class="see-top">
+  <div><span class="nk">What it sees</span><h2>Seen. Flagged.<br><b>Sent.</b></h2></div>
+  <p>TamboraAI analyses live video from drones, fixed cameras and patrol vehicles, identifying fire, people and vehicles in every frame and alerting the appropriate responders. Partners also receive a comprehensive weekly report covering incidents, activity and emerging patterns across their area.</p>
+ </div>
+ <div class="see-frame">
+  <video id="scanVid" src="img/scan/scan-loop.mp4" poster="img/scan/poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Drone footage with TamboraAI detections: wildfire, smash-and-grab, mountain rescue and road crash"></video>
+  <div class="hud" aria-hidden="true"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><span class="lbl"><i></i><span id="scanLbl">Live · Fire watch</span></span><div class="scanl"></div></div>
+ </div>
+ <div class="see-tabs" id="scanTabs">
+  <button class="tab on" data-t="0" data-l="Live · Fire watch"><b>Wildfire</b>Smoke and flame, spotted early</button>
+  <button class="tab" data-t="3.6" data-l="Live · Street watch"><b>Smash-and-grab</b>Break-ins caught as they happen</button>
+  <button class="tab" data-t="6.8" data-l="Live · Search and rescue"><b>Mountain rescue</b>Hikers found in rough terrain</button>
+  <button class="tab" data-t="10" data-l="Live · Road watch"><b>Road crash</b>Collisions flagged, help routed</button>
  </div>
 </section>
 
@@ -506,8 +572,9 @@ html{scroll-padding-top:24px}
 <section class="pil" id="pillars">
  <div class="w pn-in">
   <span class="tag all rv"><span class="tm"><svg viewBox="22 34 156 142"><path d="M22 34H93V176H67V62H22Z M107 34H178V62H133V176H107Z"/></svg><b><i></i><i></i><i></i><i></i></b></span>The mission</span>
-  <h2 class="md rv">Automating the<br>public sector.</h2>
-  <p class="lead rv">Our mission is to automate essential services for a safer, better-run society, starting with the three that can never afford to be late.</p>
+  <h2 class="md rv">Our Mission</h2>
+  <p class="mstate rv">To bring autonomy to the services society depends on.</p>
+  <p class="lead rv">We begin with the three that can never afford to be late: medical, security and firefighting.</p>
   <div class="pil-grid">
    <article class="card med rv">
     <i class="cross" aria-hidden="true"></i>
@@ -540,6 +607,23 @@ html{scroll-padding-top:24px}
 </section>
 
 <!-- SAGWIC BAND -->
+<!-- WHY SOFTWARE -->
+<section class="ed">
+ <div class="ed-in">
+  <div><span class="nk">Why software</span><h2>Drones get there.<br><b>Software takes over.</b></h2></div>
+  <div class="ed-copy">
+   <p>Tambora is, at its core, a robotics and drone company. Building the aircraft made one thing clear: a drone is only as valuable as its understanding of what it sees. For that reason, we have invested considerable time in the software that operates within every Tambora drone.</p>
+   <p>TamboraAI integrates with our own fleet and with existing camera networks, interprets each scene and determines when human attention is required. When it is, the relevant responder receives the nature of the incident, its location and the fastest route to it.</p>
+   <p>Drones remain essential where fixed cameras cannot reach: a fire line on a ridge, a hiker off the trail, an unlit stretch of road. Because a single platform supports every service, each flight strengthens the system as a whole.</p>
+  </div>
+ </div>
+ <div class="steps">
+  <div class="step"><span class="n">01 · Connect</span><h3>Plug in any camera.</h3><p>Drones, CCTV, street poles and patrol vehicles feed into a single platform. Partners retain their existing infrastructure, and every camera within it becomes more valuable.</p><div class="src"><span>Drones</span><span>CCTV</span><span>Vehicle cams</span></div></div>
+  <div class="step"><span class="n">02 · Understand</span><h3>Know what’s real.</h3><p>The system tracks people, vehicles, fire and smoke in real time and establishes a baseline for each site. Partners maintain a continuous, accurate picture of activity, not only during emergencies.</p><div class="src"><span>Detection</span><span>Tracking</span><span>Live picture</span></div></div>
+  <div class="step"><span class="n">03 · Respond</span><h3>Act now. Report weekly.</h3><p>Verified incidents are routed directly to medical, security or fire teams with live video and precise location data. Each week, partners receive a structured report on incidents, activity and trends across their area.</p><div class="src"><span>Alerts</span><span>Routing</span><span>Weekly reports</span></div></div>
+ </div>
+</section>
+
 <section class="bband sband">
  <a class="bb-in" href="https://sagwic.com" target="_blank" rel="noopener">
   <span class="bb-tag"><svg class="sg-eyes" viewBox="0 0 120 50" aria-hidden="true"><circle cx="28" cy="25" r="20" fill="none" stroke="#fff" stroke-width="7"/><circle cx="92" cy="25" r="20" fill="none" stroke="#fff" stroke-width="7"/><path d="M48 22 Q60 12 72 22" fill="none" stroke="#fff" stroke-width="7"/><circle class="sg-p" cx="28" cy="25" r="6" fill="#fff"/><circle class="sg-p" cx="92" cy="25" r="6" fill="#fff"/></svg>SAGWIC.COM</span>
@@ -547,6 +631,8 @@ html{scroll-padding-top:24px}
   <span class="sb-btn">Join the team <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M12 5l7 7-7 7"/></svg></span>
  </a>
 </section>
+<div class="cdw" id="demo"><div class="cd"><div class="cal"><span>OCT</span><b>2027</b><small>Cape Town</small></div><div><span class="nk">Tambora demo day</span><h3>See it work. Live.</h3><p>Tambora’s first public demonstration of autonomous drones, held in Cape Town. Attendees will see autonomous technology for essential services in action. Entry is free for all community members.</p></div><a class="cd-b" href="#join">Get your free spot →</a></div></div>
+
 <section class="dd" id="join">
  <div class="w">
   <div class="dd-card">
@@ -556,7 +642,7 @@ html{scroll-padding-top:24px}
    </div>
    <div class="dd-body">
     <h2 class="dd-t">Join the Tambora community</h2>
-    <p class="dd-s">Stay in the loop with Tambora and the branches you care about, and get free access to every Tambora demo day as our technology launches.</p>
+    <p class="dd-s">Receive updates on Tambora and the services most relevant to you, along with complimentary access to every Tambora demo day as the technology launches.</p>
     <form class="invite dd-form" id="invite" novalidate>
      <p class="inv-msg" id="inv-msg" role="status" aria-live="polite"></p>
      <fieldset class="inv-pick" id="inv-pick">
@@ -592,7 +678,7 @@ html{scroll-padding-top:24px}
     <p>Autonomous drones for essential services: medical, security and firefighting.</p>
    </div>
    <div class="ft-cols">
-    <div class="ft-col"><h4>Tambora</h4><a href="#why">Why we exist</a><a href="#brain">TamboraAI, the brain</a><a href="#join">Demo days 2027</a></div>
+    <div class="ft-col"><h4>Tambora</h4><a href="#why">Why we exist</a><a href="#brain">TamboraAI, the brain</a><a href="#demo">Demo day · Oct 2027</a></div>
     <div class="ft-col"><h4>What we automate</h4><a href="https://medical.flytambora.com" style="--c:var(--s2)"><i class="dot"></i>Medical <span class="soon">2027</span></a><a href="https://security.flytambora.com" style="--c:var(--s1)"><i class="dot"></i>Security <span class="soon">2027</span></a><a href="https://fire.flytambora.com" style="--c:var(--s3)"><i class="dot"></i>Firefighting <span class="soon">2028</span></a></div>
     <div class="ft-col"><h4>Get in touch</h4><a href="#join">Keep me posted</a><a href="https://sagwic.com" target="_blank" rel="noopener">Join the team</a><a href="mailto:hello@flytambora.com">hello@flytambora.com</a><a href="privacy.html">Privacy</a></div>
    </div>
@@ -698,4 +784,13 @@ html{scroll-padding-top:24px}
  document.querySelectorAll('[data-open-brain]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();toBand();setTimeout(enter,80)})});
 })();
 </script>
+<script>{
+const v=document.getElementById('scanVid'),tabs=[...document.querySelectorAll('#scanTabs .tab')],lbl=document.getElementById('scanLbl');
+if(v&&tabs.length){
+ const starts=tabs.map(t=>parseFloat(t.dataset.t));
+ const mark=i=>{tabs.forEach((t,k)=>t.classList.toggle('on',k===i));lbl.textContent=tabs[i].dataset.l};
+ let cur=0;v.addEventListener('timeupdate',()=>{let i=0;starts.forEach((s,k)=>{if(v.currentTime>=s)i=k});if(i!==cur){cur=i;mark(i)}});
+ tabs.forEach((t,i)=>t.addEventListener('click',()=>{v.currentTime=starts[i]+0.05;cur=i;mark(i);v.play&&v.play().catch(()=>{})}));
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}
+}}</script>
 </body></html>

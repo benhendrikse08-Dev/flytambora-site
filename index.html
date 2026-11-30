@@ -491,6 +491,23 @@ html{scroll-padding-top:24px}
  .cdw{padding:70px 20px 0}.cd{grid-template-columns:minmax(0,1fr);gap:20px;padding:28px;text-align:left}.cd .cal{width:120px}.cd .cal b{font-size:48px}.cd h3{font-size:30px}.cd-b{justify-self:start}
 }
 @media (prefers-reduced-motion:reduce){.scanl{animation:none;display:none}}
+
+/* photo service cards */
+.pil-grid.pc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1180px;margin:56px auto 0}
+.pc{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;background:#0B1118}
+.pc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.pc:hover img{transform:scale(1.04)}
+.pc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,11,16,0) 35%,rgba(7,11,16,.55) 62%,rgba(7,11,16,.92) 100%)}
+.pc-b{position:relative;z-index:1;padding:28px}
+.pc-t{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;margin-bottom:10px}
+.pc-t i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.pc-t span{margin-left:auto;font-weight:500;color:rgba(255,255,255,.6);font-size:14px}
+.pc h3{font-size:22px;line-height:1.25;letter-spacing:-.02em;margin:0 0 18px;font-weight:600;color:#fff}
+.pc a{display:inline-flex;gap:8px;align-items:center;color:#fff;font-weight:600;font-size:15px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:3px}
+.pc a::before{content:"";position:absolute;inset:0;z-index:2}
+.pc a:focus-visible{outline:2px solid #fff;outline-offset:4px}
+@media(max-width:900px){.pil-grid.pc-grid{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:40px}.pc{aspect-ratio:4/3}.pc-b{padding:22px}}
+@media (prefers-reduced-motion:reduce){.pc img{transition:none}}
 </style><script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Tambora Technologies","alternateName":"Tambora","url":"https://flytambora.com/","logo":"https://flytambora.com/favicon.svg","description":"Tambora Technologies builds autonomous drones and AI for essential services in South Africa: medical, security and firefighting.","address":{"@type":"PostalAddress","addressCountry":"ZA"},
 "subOrganization":[{"@type":"Organization","name":"Tambora Medical","url":"https://medical.flytambora.com/"},{"@type":"Organization","name":"Tambora Firefighting","url":"https://fire.flytambora.com/"},{"@type":"Organization","name":"Sagwic","url":"https://sagwic.com/","description":"Tambora's talent scout for engineers and builders."}],
@@ -575,32 +592,18 @@ html{scroll-padding-top:24px}
   <h2 class="md rv">Our Mission</h2>
   <p class="mstate rv">To bring autonomy to the services society depends on.</p>
   <p class="lead rv">We begin with the three that can never afford to be late: medical, security and firefighting.</p>
-  <div class="pil-grid">
-   <article class="card med rv">
-    <i class="cross" aria-hidden="true"></i>
-    <svg class="ecg" viewBox="0 0 400 110" preserveAspectRatio="none" aria-hidden="true"><path class="bg" d="M0 70H120L135 70L150 30L168 104L186 10L204 82L218 70H400"/><path d="M0 70H120L135 70L150 30L168 104L186 10L204 82L218 70H400"/></svg>
-    <span class="k">Medical</span>
-    <a class="lm-solid" href="https://medical.flytambora.com">Learn more about medical <span aria-hidden="true">→</span></a>
-    <p class="sum">Autonomous drones that spot medical emergencies and alert the right help within seconds.</p>
+  <div class="pil-grid pc-grid">
+   <article class="pc rv" style="--c:#1E9461">
+    <img src="img/svc/medical.jpg" alt="A paramedic at the scene of a roadside crash at sunset" loading="lazy" style="object-position:25% 50%">
+    <div class="pc-b"><div class="pc-t"><i></i>Medical<span>2027</span></div><h3>Medical emergencies spotted, and the right help alerted within seconds.</h3><a href="https://medical.flytambora.com">Learn more about medical <span aria-hidden="true">→</span></a></div>
    </article>
-   <article class="card sec rv">
-    <div class="radar" aria-hidden="true"><i></i></div>
-    <span class="k">Security</span>
-    <a class="lm-solid" href="https://security.flytambora.com">Learn more about security <span aria-hidden="true">→</span></a>
-    <p class="sum">Autonomous drones that respond to alarms, catch crime as it happens and give guards eyes on the scene first.</p>
+   <article class="pc rv" style="--c:#5B8FE0">
+    <img src="img/svc/security.jpg" alt="Aerial view of a smash-and-grab on a parked car" loading="lazy" style="object-position:50% 50%">
+    <div class="pc-b"><div class="pc-t"><i></i>Security<span>2027</span></div><h3>Alarms answered and crime caught as it happens, with eyes on the scene first.</h3><a href="https://security.flytambora.com">Learn more about security <span aria-hidden="true">→</span></a></div>
    </article>
-   <article class="card fire rv">
-    <span class="ember" style="left:30%;--x:-14px;animation-delay:0.6s"></span><span class="ember" style="left:52%;--x:22px;animation-delay:1.9s"></span><span class="ember" style="left:74%;--x:-20px;animation-delay:3.1s"></span><span class="ember" style="left:10%;--x:16px;animation-delay:3.8s"></span><span class="ember" style="left:60%;--x:-8px;animation-delay:4.4s"></span><span class="ember" style="left:18%;--x:30px"></span><span class="ember" style="left:42%;--x:-24px;animation-delay:1.3s"></span><span class="ember" style="left:66%;--x:18px;animation-delay:2.4s"></span><span class="ember" style="left:84%;--x:-30px;animation-delay:3.6s"></span><span class="ember" style="left:30%;--x:-12px;animation-delay:4.2s"></span>
-    <span class="flame-glow" aria-hidden="true"></span>
-    <svg class="ridge" viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true">
-     <defs><linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A2414"/><stop offset=".45" stop-color="#1E140C"/><stop offset="1" stop-color="#120D09"/></linearGradient><linearGradient id="fl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF4D1A" stop-opacity="0"/><stop offset=".25" stop-color="#FF7A00"/><stop offset=".55" stop-color="#FFC21A"/><stop offset=".8" stop-color="#FF5A1F"/><stop offset="1" stop-color="#FF4D1A" stop-opacity="0"/></linearGradient></defs>
-     <path class="mtn" d="M0 160V118L46 92L78 104L122 62L160 86L196 48L236 80L270 66L312 98L350 84L400 106V160Z"/>
-     <path class="fline" d="M100 76L122 62L160 86L196 48L236 80L262 70"/>
-    </svg>
-    <span class="smoke" aria-hidden="true"></span><span class="smoke" style="left:58%;animation-delay:2.2s" aria-hidden="true"></span>
-    <span class="k">Firefighting</span>
-    <a class="lm-solid" href="https://fire.flytambora.com">Learn more about firefighting <span aria-hidden="true">→</span></a>
-    <p class="sum">Autonomous drones that spot smoke early, alert firefighters and help with mountain rescues.</p>
+   <article class="pc rv" style="--c:#F2B705">
+    <img src="img/svc/fire.jpg" alt="Firefighters spraying water on a bush fire" loading="lazy" style="object-position:88% 50%">
+    <div class="pc-b"><div class="pc-t"><i></i>Firefighting<span>2028</span></div><h3>Smoke spotted early, firefighters alerted, and mountain rescues supported.</h3><a href="https://fire.flytambora.com">Learn more about firefighting <span aria-hidden="true">→</span></a></div>
    </article>
   </div>
  </div>

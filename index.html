@@ -508,6 +508,12 @@ html{scroll-padding-top:24px}
 .pc a:focus-visible{outline:2px solid #fff;outline-offset:4px}
 @media(max-width:900px){.pil-grid.pc-grid{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:40px}.pc{aspect-ratio:4/3}.pc-b{padding:22px}}
 @media (prefers-reduced-motion:reduce){.pc img{transition:none}}
+
+/* solid navy bands (no gradient, no sweep) */
+.bb-in,.sband .bb-in{background:#13295B}
+.bb-in::before,.sband .bb-in::before,.bb-in::after{display:none}
+.sb-btn{background:var(--s4);color:#fff}
+.sband .bb-in:hover .sb-btn{box-shadow:0 10px 30px rgba(0,0,0,.3)}
 </style><script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Tambora Technologies","alternateName":"Tambora","url":"https://flytambora.com/","logo":"https://flytambora.com/favicon.svg","description":"Tambora Technologies builds autonomous drones and AI for essential services in South Africa: medical, security and firefighting.","address":{"@type":"PostalAddress","addressCountry":"ZA"},
 "subOrganization":[{"@type":"Organization","name":"Tambora Medical","url":"https://medical.flytambora.com/"},{"@type":"Organization","name":"Tambora Firefighting","url":"https://fire.flytambora.com/"},{"@type":"Organization","name":"Sagwic","url":"https://sagwic.com/","description":"Tambora's talent scout for engineers and builders."}],

@@ -714,6 +714,8 @@ html{scroll-padding-top:24px}
 })();
 (function(){
  var f=document.getElementById('invite');if(!f)return;
+ function rs(){if(location.hash==='#reset'){try{localStorage.removeItem('tb_invite')}catch(e){}history.replaceState(null,'',location.pathname+location.search);return true}}
+ rs();window.addEventListener('hashchange',function(){if(rs())location.reload()});
  var n=document.getElementById('inv-name'),p=document.getElementById('inv-phone'),m=document.getElementById('inv-msg'),b=f.querySelector('button');
  try{var tb=localStorage.getItem('tb_invite');if(tb){f.classList.add('done');m.textContent=(tb.length>1?tb+', you\'re':'You\'re')+' on the list. We\'ll text you the moment we launch.'}}catch(e){}
  document.querySelectorAll('a[href="#join"]').forEach(function(a){a.addEventListener('click',function(){setTimeout(function(){n.focus({preventScroll:true})},700)})});

@@ -573,6 +573,7 @@ html.ti-lock,html.ti-lock body,#ti{background-color:var(--edge,#101116)}
 .ti-bg::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(5,8,14,.62),rgba(5,8,14,.15) 60%,rgba(5,8,14,.05))}
 .ti-bg:nth-child(1)::before,.ti-bg:nth-child(6)::before{background:linear-gradient(90deg,rgba(0,0,0,.4),rgba(0,0,0,.05) 65%)}
 @media (max-width:700px){.ti-bg:nth-child(1)>.ti-ph,.ti-bg:nth-child(6)>.ti-ph{background-size:auto 135%;background-position:30% 0}}
+.ti-bg:nth-child(6)>.ti-ph{filter:blur(2px) brightness(1.3) saturate(1.35) contrast(1.1)}
 @keyframes tiZoom{from{transform:scale(1)}to{transform:scale(1.08)}}
 @media (prefers-reduced-motion:reduce){.ti-bg>.ti-ph{animation:none}}
 .ti-stage{position:relative;height:100%;display:grid;grid-template-columns:minmax(0,1fr) clamp(130px,34vw,440px);padding:0 max(5vw,20px)}
@@ -1189,7 +1190,7 @@ if(v&&tabs.length){
  /* slide colours: Tambora, Security, Medical, Fire, Sagwic, TamboraAI */
  const COL=['#101116','#2457A6','#1E9461','#B97F00','#7C5CFF','#0A1730'], DARK=[];
  /* edge colour taken from each stop's photo: fills the browser bars, notch and overscroll so nothing shows off-white */
- const EDGE=["#170D09", "#0D1419", "#051217", "#46403C", "#2B2522", "#170D09"];
+ const EDGE=["#170D09", "#0D1419", "#051217", "#46403C", "#2B2522","#060B11"];
  const tc=document.querySelector('meta[name=theme-color]'), TC0=tc?tc.content:'';
  function edge(on){if(on){root.style.setProperty('--edge',EDGE[cur]);if(tc)tc.content=EDGE[cur]}else{root.style.removeProperty('--edge');if(tc)tc.content=TC0}}
  const touch=matchMedia('(pointer:coarse)').matches; if(!touch)ti.classList.add('ti-desk');

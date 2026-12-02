@@ -1181,16 +1181,15 @@ if(v&&tabs.length){
  addEventListener('keydown',e=>{if(e.key==='Escape'&&!jm.hidden)closeJ()});
 }
 </script>
-<div id="tb-tint" aria-hidden="true"></div>
-<style>#tb-tint{position:fixed;top:0;left:0;right:0;height:2px;background:#707F94;z-index:999;pointer-events:none;transition:opacity .3s}#tb-tint.off{opacity:0}</style>
+<style>html.tb-hero:not(.ti-lock){background-color:#707F94}</style>
 <script>
 {
  /* the phone's top bar takes the colour of the sky at the top of the hero photo, and goes back to the site colour once the hero has scrolled away */
- const HERO="#707F94", PAPER="#F2EFE9", tint=document.getElementById('tb-tint'), hero=document.getElementById('top'), tc=document.querySelector('meta[name=theme-color]');
+ const HERO="#707F94", PAPER="#F2EFE9", hero=document.getElementById('top'), tc=document.querySelector('meta[name=theme-color]');
  window.tbUpdate=function(){
   if(document.documentElement.classList.contains('ti-lock'))return;
   const on=!!hero&&hero.getBoundingClientRect().bottom>60;
-  if(tc)tc.content=on?HERO:PAPER; tint.classList.toggle('off',!on);
+  if(tc)tc.content=on?HERO:PAPER; document.documentElement.classList.toggle('tb-hero',on);
  };
  addEventListener('scroll',tbUpdate,{passive:true}); addEventListener('resize',tbUpdate); tbUpdate();
 }

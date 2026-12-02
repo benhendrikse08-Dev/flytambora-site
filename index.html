@@ -18,6 +18,7 @@
 <meta name="twitter:description" content="Drones for essential services.">
 <meta name="twitter:image" content="https://flytambora.com/og-tambora.jpg">
 <meta name="theme-color" content="#F2EFE9">
+<link rel="preload" as="image" href="img/intro/0.jpg" fetchpriority="high">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
@@ -555,6 +556,24 @@ html.ti-lock,html.ti-lock body{overflow:hidden;height:100%}
 .ti-bg.on{clip-path:circle(160% at var(--cx,80%) var(--cy,20%))}
 .ti-bg:first-child{clip-path:none}
 .ti-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 85% 50%,rgba(255,255,255,.14),transparent 70%)}
+
+/* blurred place photo behind each intro stop */
+.ti-bg{isolation:isolate}
+.ti-bg>.ti-ph{position:absolute;inset:-30px;background:center/cover no-repeat;filter:blur(2px) saturate(1.1);animation:tiZoom 24s ease-in-out infinite alternate}
+.ti-bg>.ti-ph::after{content:"";position:absolute;inset:0;background:var(--tc);opacity:.3;mix-blend-mode:color}
+.ti-bg:nth-child(1){--tc:#101116}.ti-bg:nth-child(2){--tc:#2457A6}.ti-bg:nth-child(3){--tc:#1E9461}
+.ti-bg:nth-child(4){--tc:#F2B705}.ti-bg:nth-child(5){--tc:#7C5CFF}.ti-bg:nth-child(6){--tc:#0A1730}
+.ti-bg:nth-child(1)>.ti-ph::after,.ti-bg:nth-child(6)>.ti-ph::after{opacity:.15;mix-blend-mode:normal}
+.ti-bg:nth-child(4)>.ti-ph::after{opacity:.15}
+.ti-bg:nth-child(5)>.ti-ph{filter:blur(3px) brightness(.7)}
+.ti-bg:nth-child(4)>.ti-ph{filter:blur(2px) brightness(.78) saturate(1.45) contrast(1.15)}
+.ti-bg:nth-child(3)>.ti-ph{filter:blur(2px) brightness(.85) saturate(1.1)}
+.ti-bg::after{z-index:1}
+.ti-bg::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(5,8,14,.62),rgba(5,8,14,.15) 60%,rgba(5,8,14,.05))}
+.ti-bg:nth-child(1)::before,.ti-bg:nth-child(6)::before{background:linear-gradient(90deg,rgba(0,0,0,.4),rgba(0,0,0,.05) 65%)}
+@media (max-width:700px){.ti-bg:nth-child(1)>.ti-ph,.ti-bg:nth-child(6)>.ti-ph{background-size:auto 135%;background-position:30% 0}}
+@keyframes tiZoom{from{transform:scale(1)}to{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.ti-bg>.ti-ph{animation:none}}
 .ti-stage{position:relative;height:100%;display:grid;grid-template-columns:minmax(0,1fr) clamp(130px,34vw,440px);padding:0 max(5vw,20px)}
 .ti-copy{position:relative;align-self:center;height:60vh}
 .ti-slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:18px;opacity:0;transform:translateY(28px);transition:opacity .5s,transform .7s cubic-bezier(.2,.7,.2,1);pointer-events:none}
@@ -729,12 +748,12 @@ html.jm-on,html.jm-on body{overflow:hidden}
 </head>
 <body>
 <div id="ti" aria-roledescription="intro">
- <div class="ti-bg" style="background:var(--g)"></div>
- <div class="ti-bg" style="background:var(--blue)"></div>
- <div class="ti-bg" style="background:var(--green)"></div>
- <div class="ti-bg" style="background:var(--yellow)"></div>
- <div class="ti-bg" style="background:var(--purple)"></div>
- <div class="ti-bg ti-ai" style="background:radial-gradient(60% 55% at 78% 50%,#1C4C9C 0%,#0A1730 55%,#050B17 100%)"></div>
+ <div class="ti-bg" style="background:var(--g)"><i class="ti-ph" style="background-image:url(img/intro/0.jpg)"></i></div>
+ <div class="ti-bg" style="background:var(--blue)"><i class="ti-ph" style="background-image:url(img/intro/1.jpg)"></i></div>
+ <div class="ti-bg" style="background:var(--green)"><i class="ti-ph" style="background-image:url(img/intro/2.jpg)"></i></div>
+ <div class="ti-bg" style="background:var(--yellow)"><i class="ti-ph" style="background-image:url(img/intro/3.jpg)"></i></div>
+ <div class="ti-bg" style="background:var(--purple)"><i class="ti-ph" style="background-image:url(img/intro/4.jpg)"></i></div>
+ <div class="ti-bg ti-ai" style="background:radial-gradient(60% 55% at 78% 50%,#1C4C9C 0%,#0A1730 55%,#050B17 100%)"><i class="ti-ph" style="background-image:url(img/intro/5.jpg)"></i></div>
 
  <div class="ti-logo">TAMBORA <span class="ti-stripe" aria-hidden="true"><i style="background:var(--blue)"></i><i style="background:var(--green)"></i><i style="background:var(--yellow)"></i><i style="background:var(--purple)"></i></span></div>
  <button class="ti-skip" id="ti-skip" type="button">Skip to flytambora.com</button>
@@ -1167,7 +1186,7 @@ if(v&&tabs.length){
  const bgs=[...ti.querySelectorAll('.ti-bg')], slides=[...ti.querySelectorAll('.ti-slide')], designs=[...drone.querySelectorAll('.ti-d')];
  const hint=document.getElementById('ti-hintText');
  /* slide colours: Tambora, Security, Medical, Fire, Sagwic, TamboraAI */
- const COL=['#101116','#2457A6','#1E9461','#F2B705','#7C5CFF','#0A1730'], DARK=[3];
+ const COL=['#101116','#2457A6','#1E9461','#B97F00','#7C5CFF','#0A1730'], DARK=[];
  const touch=matchMedia('(pointer:coarse)').matches; if(!touch)ti.classList.add('ti-desk');
  const pos=i=>22+i*62/(N-1);
  const nodes=[];

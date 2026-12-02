@@ -1181,6 +1181,20 @@ if(v&&tabs.length){
  addEventListener('keydown',e=>{if(e.key==='Escape'&&!jm.hidden)closeJ()});
 }
 </script>
+<div id="tb-tint" aria-hidden="true"></div>
+<style>#tb-tint{position:fixed;top:0;left:0;right:0;height:2px;background:#707F94;z-index:999;pointer-events:none;transition:opacity .3s}#tb-tint.off{opacity:0}</style>
+<script>
+{
+ /* the phone's top bar takes the colour of the sky at the top of the hero photo, and goes back to the site colour once the hero has scrolled away */
+ const HERO="#707F94", PAPER="#F2EFE9", tint=document.getElementById('tb-tint'), hero=document.getElementById('top'), tc=document.querySelector('meta[name=theme-color]');
+ window.tbUpdate=function(){
+  if(document.documentElement.classList.contains('ti-lock'))return;
+  const on=!!hero&&hero.getBoundingClientRect().bottom>60;
+  if(tc)tc.content=on?HERO:PAPER; tint.classList.toggle('off',!on);
+ };
+ addEventListener('scroll',tbUpdate,{passive:true}); addEventListener('resize',tbUpdate); tbUpdate();
+}
+</script>
 <script id="ti-js">
 {
  const N=6, ti=document.getElementById('ti'), root=document.documentElement;
@@ -1192,7 +1206,7 @@ if(v&&tabs.length){
  /* edge colour taken from each stop's photo: fills the browser bars, notch and overscroll so nothing shows off-white */
  const EDGE=["#170D09", "#0D1419", "#051217", "#46403C", "#2B2522","#060B11"];
  const tc=document.querySelector('meta[name=theme-color]'), TC0=tc?tc.content:'';
- function edge(on){if(on){root.style.setProperty('--edge',EDGE[cur]);if(tc)tc.content=EDGE[cur]}else{root.style.removeProperty('--edge');if(tc)tc.content=TC0}}
+ function edge(on){if(on){root.style.setProperty('--edge',EDGE[cur]);if(tc)tc.content=EDGE[cur]}else{root.style.removeProperty('--edge');if(tc)tc.content=TC0;window.tbUpdate&&tbUpdate()}}
  const touch=matchMedia('(pointer:coarse)').matches; if(!touch)ti.classList.add('ti-desk');
  const pos=i=>22+i*62/(N-1);
  const nodes=[];

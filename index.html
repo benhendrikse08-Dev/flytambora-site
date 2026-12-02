@@ -542,8 +542,311 @@ html{scroll-padding-top:24px}
 "sameAs":["https://medical.flytambora.com/","https://fire.flytambora.com/","https://sagwic.com/"]}
 </script>
 <link rel="canonical" href="https://flytambora.com/">
+<style id="ti-css">
+/* Tambora swipe intro + section pager (namespaced ti-) */
+html.ti-lock,html.ti-lock body{overflow:hidden;height:100%}
+#ti{--ink:#fff;--ease:cubic-bezier(.34,1.45,.5,1);--blue:#2457A6;--green:#1E9461;--yellow:#F2B705;--purple:#7C5CFF;--g:#101116;
+ position:fixed;inset:0;z-index:1000;color:var(--ink);font-family:Inter,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;
+ touch-action:none;user-select:none;-webkit-user-select:none;transition:transform 1s cubic-bezier(.7,0,.2,1),color .45s}
+#ti.ti-dark{--ink:#0B1118}
+#ti.ti-gone{transform:translateY(-100%)}
+:where(#ti *){box-sizing:border-box;margin:0;padding:0}
+.ti-bg{position:absolute;inset:0;clip-path:circle(0% at var(--cx,80%) var(--cy,20%));transition:clip-path 1s cubic-bezier(.6,0,.2,1)}
+.ti-bg.on{clip-path:circle(160% at var(--cx,80%) var(--cy,20%))}
+.ti-bg:first-child{clip-path:none}
+.ti-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 85% 50%,rgba(255,255,255,.14),transparent 70%)}
+.ti-stage{position:relative;height:100%;display:grid;grid-template-columns:minmax(0,1fr) clamp(130px,34vw,440px);padding:0 max(5vw,20px)}
+.ti-copy{position:relative;align-self:center;height:60vh}
+.ti-slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:18px;opacity:0;transform:translateY(28px);transition:opacity .5s,transform .7s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.ti-slide.on{opacity:1;transform:none;transition-delay:.55s}
+.ti-slide.up{transform:translateY(-28px)}
+.ti-lbl{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;opacity:.85}
+.ti-lbl i{width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.ti-slide h1,.ti-slide h2{font-size:clamp(32px,5.6vw,72px);font-weight:300;line-height:1.04;letter-spacing:-.035em;max-width:13em;text-wrap:balance;color:inherit}
+.ti-slide b{font-weight:600}
+.ti-t{display:flex;flex-direction:column;gap:9px;width:clamp(46px,5vw,64px)}
+.ti-t svg{width:100%;height:auto;fill:var(--ink);transition:fill .45s}
+.ti-bars{display:flex;gap:3px}.ti-bars i{flex:1;height:5px;border-radius:1px;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+.ti-track{position:relative}
+.ti-line{position:absolute;left:50%;top:22%;bottom:16%;width:2px;margin-left:-1px;background:var(--ink);opacity:.28}
+.ti-fill{position:absolute;left:50%;top:22%;width:2px;margin-left:-1px;background:var(--ink);height:0;transition:height 1s var(--ease),background .45s}
+.ti-node{position:absolute;left:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--sbg,#101116);border:2px solid var(--ink);opacity:.6;transition:background .4s,opacity .4s,border-color .45s}
+.ti-node.past{background:var(--ink);opacity:1}
+.ti-node.ping::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--ink);animation:tiPing .8s ease-out forwards}
+@keyframes tiPing{to{transform:scale(4);opacity:0}}
+.ti-drone{position:absolute;left:50%;top:22%;width:clamp(110px,24vw,300px);transform:translate(-50%,-62%);transition:top 1s var(--ease)}
+.ti-tilt{transition:transform .5s ease;transform-origin:50% 40%}
+.ti-moving .ti-tilt{transform:rotate(8deg)}
+.ti-drone svg{width:100%;height:auto;overflow:visible;animation:tiBob 3s ease-in-out infinite}
+@keyframes tiBob{50%{transform:translateY(-6px)}}
+.ti-drone .ln{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:stroke .45s}
+.ti-drone .bd{fill:var(--sbg,#101116);transition:fill .45s,stroke .45s}
+.ti-drone .fl{fill:var(--ink);transition:fill .45s}
+.ti-blade{transform-box:fill-box;transform-origin:center;animation:tiSpin .14s linear infinite alternate}
+@keyframes tiSpin{to{transform:scaleX(.25)}}
+.ti-d{opacity:0;transform:scale(.82) translateY(6px);filter:blur(6px);transform-box:fill-box;transform-origin:50% 60%;transition:opacity .35s,transform .55s var(--ease),filter .35s}
+.ti-d.on{opacity:1;transform:none;filter:none}
+.ti-bladev{transform-box:fill-box;transform-origin:center;animation:tiSpinV .12s linear infinite alternate}
+@keyframes tiSpinV{to{transform:scaleY(.25)}}
+.ti-strobe{fill:#FF4D4D;animation:tiBlink 1.1s steps(2,end) infinite}
+@keyframes tiBlink{50%{opacity:.15}}
+.ti-sweep{transform-box:fill-box;transform-origin:50% 0;animation:tiSweep 3.2s ease-in-out infinite}
+@keyframes tiSweep{0%,100%{transform:skewX(-14deg)}50%{transform:skewX(14deg)}}
+.ti-ecg{stroke-dasharray:40;animation:tiEcg 1.6s linear infinite}
+@keyframes tiEcg{from{stroke-dashoffset:80}to{stroke-dashoffset:0}}
+.ti-heat{animation:tiHeat 1.8s ease-in-out infinite}
+@keyframes tiHeat{50%{transform:translateY(-4px);opacity:.35}}
+.ti-look{animation:tiLook 4s ease-in-out infinite}
+@keyframes tiLook{0%,40%{transform:translate(0,0)}50%,70%{transform:translate(-3px,1px)}80%,100%{transform:translate(1px,-1px)}}
+.ti-ring{transform-box:fill-box;transform-origin:center;animation:tiRing 2.4s ease-out infinite}
+@keyframes tiRing{from{transform:scale(1);opacity:.9}to{transform:scale(3.4);opacity:0}}
+.ti-wire{stroke-dasharray:5 4;animation:tiWire 1.2s linear infinite}
+@keyframes tiWire{to{stroke-dashoffset:-18}}
+.ti-nodes circle{animation:tiNode 2s ease-in-out infinite}
+.ti-nodes circle:nth-child(2n){animation-delay:-1s}
+@keyframes tiNode{50%{opacity:.35}}
+.ti-slide.on{pointer-events:auto}
+.ti-go{align-self:flex-start;white-space:nowrap;display:inline-flex;align-items:center;gap:10px;min-height:48px;margin-top:8px;padding:0 22px;border-radius:999px;border:0;background:var(--ink);color:var(--sbg,#101116);font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s,background .45s,color .45s}
+.ti-go:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.ti-hint{position:absolute;left:max(5vw,20px);bottom:max(5vh,24px);display:flex;align-items:center;gap:12px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--ink);background:rgba(255,255,255,.08);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer;backdrop-filter:blur(6px);transition:color .45s,border-color .45s}
+.ti-hint:hover{background:rgba(255,255,255,.16)}
+.ti-hint span{display:inline-block;animation:tiNudge 1.4s ease-in-out infinite}
+@keyframes tiNudge{50%{transform:translateY(var(--n,-5px))}}
+.ti-desk .ti-hint span{--n:5px}
+.ti-skip{position:absolute;z-index:3;right:max(5vw,20px);top:24px;color:var(--ink);opacity:.8;font:500 14px Inter,sans-serif;background:none;border:0;cursor:pointer;padding:12px 4px;min-height:44px}
+.ti-skip:hover{opacity:1}
+.ti-logo{position:absolute;z-index:3;left:max(5vw,20px);top:24px;display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.02em;min-height:44px}
+.ti-stripe{display:flex;gap:3px}.ti-stripe i{width:14px;height:4px;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.55)}
+#ti :focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+
+@media(max-width:600px){
+ .ti-stage{grid-template-columns:minmax(0,1fr) 34vw}
+ .ti-copy{height:56vh}
+}
+@media(prefers-reduced-motion:reduce){
+ .ti-bg,.ti-drone,.ti-fill,#ti{transition-duration:.01s}
+ #ti svg *,.ti-drone svg,.ti-hint span{animation:none!important}
+}
+/* hero: one line, same voice as the intro */
+.tz .tz-title h1.ti-h1{font-weight:300!important;font-size:clamp(42px,6vw,84px)!important;line-height:1!important;letter-spacing:-.04em!important;max-width:12em;text-wrap:balance}
+.tz .tz-title h1.ti-h1 b{font-weight:600}
+</style>
+<style id="sw-css">
+/* software-led sections, built on the site's own tokens */
+#why .why-2{max-width:52ch;color:var(--body);font-size:16.5px;line-height:1.65;text-wrap:pretty}
+/* only "What it sees" stays black; white and beige from there on */
+.plat{background:#fff;color:var(--ink);padding:120px 32px 110px}
+.plat-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:end}
+.plat .nk{color:var(--s1)}
+.plat h2{font-size:clamp(34px,4.4vw,58px);font-weight:500;letter-spacing:-.035em;line-height:1.03;margin:16px 0 0;text-wrap:balance;color:var(--ink)}
+.plat-in p{color:var(--body);font-size:17px;line-height:1.65;max-width:54ch}
+.plat-in p+p{margin-top:14px}
+.plat .step{background:var(--paper);border:1px solid var(--rule)}
+.plat .step .n{color:var(--s1)}
+.plat .step h3{color:var(--ink)}
+.plat .step p{color:var(--body)}
+.plat .step .src span{border-color:var(--rule);color:var(--mute)}
+.caps{max-width:1180px;margin:72px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:40px}
+.cap{padding:26px 0 8px;border-top:1px solid var(--rule)}
+.cap .t{font:600 11px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--s1)}
+.cap h3{font-size:20px;font-weight:600;letter-spacing:-.015em;margin:10px 0 8px;color:var(--ink)}
+.cap p{font-size:15px;line-height:1.6;color:var(--body)}
+.pil,.trust,.robo,.cdw{border-top:1px solid var(--rule)}
+.robo{background:var(--paper);padding:110px 32px 90px}
+.robo-in{max-width:1180px;margin:0 auto}
+.robo-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:end}
+.robo h2{font-size:clamp(36px,5vw,66px);font-weight:500;letter-spacing:-.04em;line-height:1;margin-top:18px;text-wrap:balance}
+.robo-head p{color:var(--body);font-size:17px;line-height:1.65;max-width:52ch}
+.robo-head p+p{margin-top:12px}
+.robo-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:56px}
+.rb{margin:0;background:#fff;border:1px solid var(--rule);border-radius:20px;padding:28px 26px 26px;display:flex;flex-direction:column;gap:18px}
+.rb svg{width:100%;height:auto;max-height:170px;overflow:visible;animation:rbBob 3.4s ease-in-out infinite}
+.rb:nth-child(2) svg{animation-delay:-1.1s}.rb:nth-child(3) svg{animation-delay:-2.2s}
+@keyframes rbBob{50%{transform:translateY(-5px)}}
+.rb .ln{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rb .bd{fill:#fff}.rb .fl{fill:var(--ink)}
+.rb-strobe{fill:#E5322B;animation:tiBlink 1.1s steps(2,end) infinite}
+.rb figcaption{color:var(--body);font-size:15.5px;line-height:1.6;border-top:1px solid var(--rule);padding-top:16px}
+.rb figcaption b{display:flex;align-items:center;gap:9px;color:var(--ink);font-size:17px;font-weight:600;margin-bottom:4px}
+.rb figcaption b i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.robo-note{margin-top:22px;font-size:13px;color:var(--mute)}
+.road{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:48px;border:1px solid var(--rule);border-radius:16px;overflow:hidden;background:#fff}
+.road li{padding:20px 24px;color:var(--body);font-size:15.5px;line-height:1.5}
+.road li+li{border-left:1px solid var(--rule)}
+.road span{display:block;font:600 11px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.road li.now span{color:var(--s2)}
+.road b{display:block;color:var(--ink);font-size:18px;font-weight:600;margin-bottom:2px}
+.robo-g{margin-top:20px!important}
+.rb-drops path{animation:rbDrop 1.4s ease-in infinite}
+.rb-drops path:nth-child(2){animation-delay:-.45s}.rb-drops path:nth-child(3){animation-delay:-.9s}
+@keyframes rbDrop{0%{transform:translateY(-6px);opacity:0}20%{opacity:1}100%{transform:translateY(26px);opacity:0}}
+
+/* sign-up as a pop-up */
+.jm{position:fixed;inset:0;z-index:950;display:flex;align-items:center;justify-content:center;padding:24px}
+.jm[hidden]{display:none}
+.jm-back{position:absolute;inset:0;background:rgba(7,11,16,.6);backdrop-filter:blur(4px);animation:jmFade .3s ease}
+.jm-box{position:relative;width:min(1080px,100%);max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px);overflow:auto;border-radius:24px;animation:jmUp .45s cubic-bezier(.2,.7,.2,1)}
+.jm-box .dd{padding:0;background:none}
+.jm-box .dd .w{max-width:none;padding:0}
+.jm-x{position:absolute;top:14px;right:14px;z-index:3;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--rule);background:#fff;color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.jm-x:hover{border-color:var(--ink)}
+html.jm-on,html.jm-on body{overflow:hidden}
+@keyframes jmFade{from{opacity:0}}
+@keyframes jmUp{from{opacity:0;transform:translateY(24px) scale(.98)}}
+.cdw{padding-bottom:100px!important}
+.br-row{width:100%;max-width:1180px;margin:40px auto 0;padding-top:28px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.br-row p{color:var(--body);font-size:16px}
+.br-b{display:flex;flex-wrap:wrap;gap:10px}
+.br-btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--rule);background:#fff;color:var(--ink);font:500 15px Inter,sans-serif;text-decoration:none;cursor:pointer;transition:border-color .2s,transform .2s}
+.br-btn:hover{border-color:var(--ink);transform:translateY(-1px)}
+.br-btn i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.br-btn.pri{background:var(--ink);border-color:var(--ink);color:#fff}
+.pil .mstate{margin-top:6px}
+.trust{background:#fff;padding:120px 32px 110px}
+.trust-in{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.trust h2{font-size:clamp(36px,5vw,66px);font-weight:500;letter-spacing:-.04em;line-height:1;max-width:15ch;text-wrap:balance}
+.trust-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px;margin-top:36px;width:100%}
+.tr{border-top:3px solid var(--c);padding-top:24px}
+.tr h3{font-size:22px;font-weight:600;letter-spacing:-.015em;margin-bottom:12px}
+.tr p{color:var(--body);font-size:16.5px;line-height:1.65}
+.tr p+p{margin-top:12px}
+.sum{width:100%;margin-top:52px;padding-top:40px;border-top:1px solid var(--rule);font-size:clamp(26px,3.4vw,44px);font-weight:500;letter-spacing:-.03em;line-height:1.12;text-wrap:balance}
+.sum span{color:var(--mute)}
+@media(max-width:900px){
+ .plat,.trust,.robo{padding:80px 20px}
+ .robo-head{grid-template-columns:minmax(0,1fr);gap:20px}
+ .robo-g{grid-template-columns:minmax(0,1fr);margin-top:36px}
+ .road{grid-template-columns:minmax(0,1fr)}.road li+li{border-left:0;border-top:1px solid var(--rule)}
+ .jm{padding:0;align-items:stretch}.jm-box{max-height:none;height:100%;border-radius:0}
+ .cdw{padding-bottom:70px!important}
+ .plat-in{grid-template-columns:minmax(0,1fr);gap:20px}
+ .br-row{justify-content:flex-start}
+ .caps{grid-template-columns:minmax(0,1fr);margin-top:44px}
+ .trust-g{grid-template-columns:minmax(0,1fr);gap:36px}
+}
+@media(min-width:601px) and (max-width:900px){.caps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 </head>
-<body><div class="site-dim" id="site">
+<body>
+<div id="ti" aria-roledescription="intro">
+ <div class="ti-bg" style="background:var(--g)"></div>
+ <div class="ti-bg" style="background:var(--blue)"></div>
+ <div class="ti-bg" style="background:var(--green)"></div>
+ <div class="ti-bg" style="background:var(--yellow)"></div>
+ <div class="ti-bg" style="background:var(--purple)"></div>
+ <div class="ti-bg ti-ai" style="background:radial-gradient(60% 55% at 78% 50%,#1C4C9C 0%,#0A1730 55%,#050B17 100%)"></div>
+
+ <div class="ti-logo">TAMBORA <span class="ti-stripe" aria-hidden="true"><i style="background:var(--blue)"></i><i style="background:var(--green)"></i><i style="background:var(--yellow)"></i><i style="background:var(--purple)"></i></span></div>
+ <button class="ti-skip" id="ti-skip" type="button">Skip to flytambora.com</button>
+
+ <div class="ti-stage">
+  <div class="ti-copy" aria-live="polite">
+   <div class="ti-slide on">
+    <span class="ti-t" aria-label="Tambora"><svg viewBox="22 34 156 142" aria-hidden="true"><path d="M22 34H93V176H67V62H22Z M107 34H178V62H133V176H107Z"/></svg><span class="ti-bars" aria-hidden="true"><i style="background:var(--blue)"></i><i style="background:var(--green)"></i><i style="background:var(--yellow)"></i><i style="background:var(--purple)"></i></span></span>
+    <h1>Adding autonomy <b>to essential services.</b></h1>
+   </div>
+   <div class="ti-slide"><div class="ti-lbl"><i></i>Security · 2027</div><h2>Alarms answered, crime caught <b>as it happens.</b></h2><a class="ti-go" href="https://security.flytambora.com">Visit Tambora Security</a></div>
+   <div class="ti-slide"><div class="ti-lbl"><i></i>Medical · 2027</div><h2>Emergencies spotted, <b>help alerted in seconds.</b></h2><a class="ti-go" href="https://medical.flytambora.com">Visit Tambora Medical</a></div>
+   <div class="ti-slide"><div class="ti-lbl"><i></i>Firefighting · 2028</div><h2>Smoke spotted early, <b>firefighters alerted.</b></h2><a class="ti-go" href="https://fire.flytambora.com">Visit Tambora Fire</a></div>
+   <div class="ti-slide"><div class="ti-lbl"><i></i>Sagwic · join the team</div><h2>Always looking for <b>people who build.</b></h2><a class="ti-go" href="https://sagwic.com">Visit Sagwic</a></div>
+   <div class="ti-slide"><div class="ti-lbl"><i></i>TamboraAI · the software</div><h2>One brain behind <b>every camera.</b></h2><button class="ti-go" type="button" id="ti-enter">Explore the software</button></div>
+  </div>
+
+  <div class="ti-track" id="ti-track" aria-hidden="true">
+   <div class="ti-line"></div><div class="ti-fill" id="ti-fill"></div>
+   <div class="ti-drone" id="ti-drone"><div class="ti-tilt">
+    <svg viewBox="0 0 220 140">
+     <defs>
+      <linearGradient id="tiGlow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <linearGradient id="tiScan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <radialGradient id="tiCore"><stop offset="0" stop-color="#9CC4FF" stop-opacity=".9"/><stop offset="1" stop-color="#9CC4FF" stop-opacity="0"/></radialGradient>
+     </defs>
+
+     <!-- 0 · Tambora: the clean base quad -->
+     <g class="ti-d on" data-k="0">
+      <path class="ln" d="M44 42 84 56M176 42 136 56M92 70l-6 20M128 70l6 20M76 90h22M122 90h22"/>
+      <rect class="ln bd" x="80" y="47" width="60" height="24" rx="12"/>
+      <rect class="ln" x="36" y="30" width="8" height="12" rx="2"/><rect class="ln" x="176" y="30" width="8" height="12" rx="2"/>
+      <ellipse class="ti-blade fl" cx="40" cy="28" rx="32" ry="3.5"/><ellipse class="ti-blade fl" cx="180" cy="28" rx="32" ry="3.5" style="animation-delay:-.07s"/>
+     </g>
+
+     <!-- 1 · Security: low, angular sentinel with strobe, gimbal camera and a sweeping scan -->
+     <g class="ti-d" data-k="1">
+      <polygon class="ti-sweep" points="104,96 116,96 160,138 60,138" fill="url(#tiScan)"/>
+      <path class="ln" d="M40 44 86 54M180 44 134 54M90 70l-5 13M130 70l5 13M78 83h16M126 83h16"/>
+      <path class="ln bd" d="M76 54 92 46H128L144 54 136 70H84Z"/>
+      <path class="ln" d="M92 58H128" stroke-width="2" opacity=".6"/>
+      <rect class="ln" x="104" y="39" width="12" height="7" rx="2"/><circle class="ti-strobe" cx="110" cy="42.5" r="2.6"/>
+      <path class="ln" d="M110 70v6"/><circle class="ln bd" cx="110" cy="86" r="10"/><circle class="fl" cx="110" cy="86" r="4"/><circle cx="112" cy="84" r="1.4" fill="var(--sbg)"/>
+      <rect class="ln" x="36" y="32" width="8" height="12" rx="2"/><rect class="ln" x="176" y="32" width="8" height="12" rx="2"/>
+      <ellipse class="ti-blade fl" cx="40" cy="30" rx="30" ry="3"/><ellipse class="ti-blade fl" cx="180" cy="30" rx="30" ry="3" style="animation-delay:-.07s"/>
+     </g>
+
+     <!-- 2 · Medical: heavy-lift hexa with stacked rotors and a responder pod -->
+     <g class="ti-d" data-k="2">
+      <path class="ln" d="M68 38 90 52M152 38 130 52" opacity=".55"/>
+      <rect class="ln" x="64" y="26" width="7" height="10" rx="2" opacity=".55"/><rect class="ln" x="149" y="26" width="7" height="10" rx="2" opacity=".55"/>
+      <ellipse class="ti-blade fl" cx="67.5" cy="24" rx="22" ry="2.6" opacity=".55"/><ellipse class="ti-blade fl" cx="152.5" cy="24" rx="22" ry="2.6" opacity=".55" style="animation-delay:-.05s"/>
+      <path class="ln" d="M28 46 82 56M192 46 138 56M88 70l-9 28M132 70l9 28M70 98h20M130 98h20"/>
+      <rect class="ln bd" x="80" y="46" width="60" height="25" rx="10"/>
+      <path class="ln" d="M110 52v13M103.5 58.5h13" stroke-width="3.4"/>
+      <rect class="ln" x="23" y="30" width="9" height="16" rx="2"/><rect class="ln" x="188" y="30" width="9" height="16" rx="2"/>
+      <ellipse class="ti-blade fl" cx="27.5" cy="28" rx="27" ry="3.2"/><ellipse class="ti-blade fl" cx="27.5" cy="34" rx="22" ry="2.4" style="animation-delay:-.04s"/>
+      <ellipse class="ti-blade fl" cx="192.5" cy="28" rx="27" ry="3.2" style="animation-delay:-.07s"/><ellipse class="ti-blade fl" cx="192.5" cy="34" rx="22" ry="2.4" style="animation-delay:-.1s"/>
+      <path class="ln" d="M110 71v11" stroke-dasharray="3 3"/>
+      <rect class="ln bd" x="92" y="82" width="36" height="24" rx="7"/>
+      <path class="ln ti-ecg" d="M96 95h7l3-7 4 13 3-9 2 3h9" stroke-width="2.4"/>
+     </g>
+
+     <!-- 3 · Fire: long-range VTOL with wing, pusher prop and thermal turret -->
+     <g class="ti-d" data-k="3">
+      <polygon points="62,84 74,84 98,136 38,136" fill="url(#tiGlow)" opacity=".75"/>
+      <path class="ln ti-heat" d="M52 112q4-5 8 0t8 0M60 124q4-5 8 0t8 0M44 124q4-5 8 0" stroke-width="2.2"/>
+      <path class="ln" d="M56 38H164M70 38v-6M150 38v-6M98 48l-4-10M122 49l4-11"/>
+      <path class="ln bd" d="M42 60C42 52 56 48 78 48L160 52C170 53 177 56 180 60C177 64 170 67 160 68L78 72C56 72 42 68 42 60Z"/>
+      <path class="ln" d="M158 52 170 30H181L175 56"/>
+      <path class="ln" d="M58 56q6-4 16-4" stroke-width="2" opacity=".6"/>
+      <path class="ln" d="M180 60h6"/><ellipse class="ti-bladev fl" cx="189" cy="60" rx="2.6" ry="15"/>
+      <path class="ln" d="M68 72v4"/><circle class="ln bd" cx="68" cy="80" r="7"/><circle class="fl" cx="68" cy="80" r="2.8"/>
+      <rect class="ln" x="66" y="26" width="8" height="7" rx="2"/><rect class="ln" x="146" y="26" width="8" height="7" rx="2"/>
+      <ellipse class="ti-blade fl" cx="70" cy="24" rx="24" ry="2.8"/><ellipse class="ti-blade fl" cx="150" cy="24" rx="24" ry="2.8" style="animation-delay:-.07s"/>
+     </g>
+
+
+     <!-- 4 · Sagwic: the lab's scrappy prototype, glasses and all -->
+     <g class="ti-d" data-k="4">
+      <path class="ln" d="M60 46 88 58M162 44 132 58"/>
+      <path class="ln" d="M96 78c-8 9 4 13 0 21" stroke-width="2" opacity=".7"/>
+      <path class="ln" d="M99 77l-4 11M121 77l4 11M91 88h8M121 88h8"/>
+      <rect class="ln bd" x="84" y="46" width="52" height="32" rx="16"/>
+      <circle class="ln" cx="100" cy="62" r="8" stroke-width="2.6"/><circle class="ln" cx="120" cy="62" r="8" stroke-width="2.6"/><path class="ln" d="M108 60q2-3 4 0" stroke-width="2.6"/>
+      <g class="ti-look"><circle class="fl" cx="101.5" cy="60" r="2.6"/><circle class="fl" cx="121.5" cy="60" r="2.6"/></g>
+      <path class="ln" d="M124 46l7-15"/><circle class="ti-strobe" cx="132" cy="29" r="3"/>
+      <rect class="ln" x="52" y="34" width="8" height="12" rx="2"/><rect class="ln" x="162" y="30" width="9" height="14" rx="2"/>
+      <ellipse class="ti-blade fl" cx="56" cy="32" rx="22" ry="3"/><ellipse class="ti-blade fl" cx="166.5" cy="28" rx="30" ry="3.4" style="animation-delay:-.06s"/>
+      <text x="140" y="92" font-size="9" font-family="ui-monospace,Menlo,monospace" class="fl">v0.3</text>
+     </g>
+
+     <!-- 5 · TamboraAI: the drone as a wireframe, with the network it thinks with -->
+     <g class="ti-d" data-k="5">
+      <circle cx="110" cy="59" r="30" fill="url(#tiCore)"/>
+      <circle class="ti-ring ln" cx="110" cy="59" r="14" stroke-width="1.6"/><circle class="ti-ring ln" cx="110" cy="59" r="14" stroke-width="1.6" style="animation-delay:-1.2s"/>
+      <g class="ln" stroke-width="1.4" opacity=".55"><path d="M110 59 40 104M110 59 180 104M110 59 110 124M110 59 70 128M110 59 150 128M40 104 70 128 110 124 150 128 180 104"/></g>
+      <g class="ln ti-wire"><path d="M44 42 84 56M176 42 136 56M92 70l-6 20M128 70l6 20M76 90h22M122 90h22"/><rect x="80" y="47" width="60" height="24" rx="12"/><rect x="36" y="30" width="8" height="12" rx="2"/><rect x="176" y="30" width="8" height="12" rx="2"/></g>
+      <ellipse class="ti-blade fl" cx="40" cy="28" rx="32" ry="3.5" opacity=".7"/><ellipse class="ti-blade fl" cx="180" cy="28" rx="32" ry="3.5" opacity=".7" style="animation-delay:-.07s"/>
+      <g class="ti-nodes"><circle class="fl" cx="110" cy="59" r="4"/><circle class="fl" cx="40" cy="104" r="3"/><circle class="fl" cx="180" cy="104" r="3"/><circle class="fl" cx="110" cy="124" r="3"/><circle class="fl" cx="70" cy="128" r="2.6"/><circle class="fl" cx="150" cy="128" r="2.6"/></g>
+      <!-- what feeds it: a fixed camera and a patrol vehicle -->
+      <path class="ln" d="M26 112h14l4-4H30zM33 112v8" stroke-width="2"/>
+      <path class="ln" d="M168 112h22l-3-6h-14zM172 112v0M171 115a2 2 0 1 0 0 .1M187 115a2 2 0 1 0 0 .1" stroke-width="2"/>
+     </g>
+    </svg>
+   </div></div>
+  </div>
+ </div>
+
+ <button class="ti-hint" id="ti-next" type="button"><em style="font-style:normal" id="ti-hintText">Swipe up</em></button>
+</div>
+<div class="site-dim" id="site">
 
 <!-- reusable T-mark -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="t" viewBox="22 34 156 142"><path d="M22 34H93V176H67V62H22Z M107 34H178V62H133V176H107Z"/></symbol>
@@ -560,27 +863,27 @@ html{scroll-padding-top:24px}
   <header>
 
    <div class="hd-r" style="margin-left:auto">
-    <nav><a href="#brainband" data-open-brain>The brain</a><a href="#pillars">The mission</a><a href="#join">Join the community</a></nav>
+    <nav><a href="#sees">What it sees</a><a href="#platform">The platform</a><a href="#robotics">R&amp;D roadmap</a><a href="#" data-ti-open="1">Our branches</a><a href="#demo">Demo day</a></nav>
    </div>
   </header>
  </div>
  <div class="tz-title">
-  <span class="tz-k"><i></i>Autonomy software · Medical · Security · Fire</span>
-  <h1>Eyes from<br>above.</h1>
-  <div class="tz-sub"><b>Tambora Technologies</b> develops the software that enables cameras to detect emergencies and dispatch help autonomously.</div>
+  <span class="tz-k"><i></i>TamboraAI · Autonomy software</span>
+  <h1 class="ti-h1">Software that sees, <b>and sends help.</b></h1>
  </div>
  <div class="tz-cta">
-  <a class="btn big hero-cta" href="#demo"><i class="live" aria-hidden="true"></i><span>Join the community</span><span class="arr" aria-hidden="true">→</span></a>
+  <a class="btn big hero-cta" href="#platform"><i class="live" aria-hidden="true"></i><span>How it works</span><span class="arr" aria-hidden="true">→</span></a>
  </div>
 </section>
 
-<!-- 2. WHY WE EXIST (problem statement, no image) -->
+<!-- 2. WHO WE ARE -->
 <section class="pn paper short" id="why">
  <div class="w pn-in">
   <span class="soon-p rv" style="margin:0 0 -4px">Launching soon</span>
-  <span class="tag all rv"><span class="tm"><svg viewBox="22 34 156 142"><path d="M22 34H93V176H67V62H22Z M107 34H178V62H133V176H107Z"/></svg><b><i></i><i></i><i></i><i></i></b></span>Why we exist</span>
-  <h2 class="rv">Automating<br>public response.</h2>
-  <p class="lead rv">Cameras already cover South Africa’s roads, mountains and neighbourhoods, yet no team can monitor them all. TamboraAI does, and alerts responders the moment an incident occurs.</p>
+  <span class="tag all rv"><span class="tm"><svg viewBox="22 34 156 142"><path d="M22 34H93V176H67V62H22Z M107 34H178V62H133V176H107Z"/></svg><b><i></i><i></i><i></i><i></i></b></span>Who we are</span>
+  <h2 class="md rv">A robotics company that believes in software.</h2>
+  <p class="lead rv">Building our own aircraft taught us that a drone is only as useful as what it understands. So most of our work now goes into TamboraAI, the software that runs inside every Tambora drone.</p>
+  <p class="why-2 rv">Cameras already cover South Africa’s roads, mountains and neighbourhoods, yet no team can monitor them all. TamboraAI does, and alerts responders the moment an incident occurs.</p>
   <div class="pn-bar rv"><i></i><i></i><i></i><i></i></div>
  </div>
 </section>
@@ -603,67 +906,156 @@ html{scroll-padding-top:24px}
  </div>
 </section>
 
-<!-- 3. BRAIN BAND -->
-<section class="bband" id="brainband">
- <button class="bb-in" id="bb-toggle" aria-expanded="false" aria-controls="brainwrap">
-  <span class="bb-tag"><svg viewBox="22 34 156 142" aria-hidden="true"><path d="M22 34H93V176H67V62H22Z M107 34H178V62H133V176H107Z"/></svg>TAMBORA-AI</span>
-  <span class="bb-t">Visit the brain behind <b>our technology</b></span>
-  <span class="bb-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v15M5 12l7 7 7-7"/></svg></span>
- </button>
-</section>
 
-
-<!-- 4. WHAT WE AUTOMATE: the three pillars -->
-<section class="pil" id="pillars">
- <div class="w pn-in">
-  <span class="tag all rv"><span class="tm"><svg viewBox="22 34 156 142"><path d="M22 34H93V176H67V62H22Z M107 34H178V62H133V176H107Z"/></svg><b><i></i><i></i><i></i><i></i></b></span>The mission</span>
-  <h2 class="md rv">Our Mission</h2>
-  <p class="mstate rv">To bring autonomy to the services society depends on.</p>
-  <p class="lead rv">We begin with the three that can never afford to be late: medical, security and firefighting.</p>
-  <div class="pil-grid pc-grid">
-   <article class="pc rv" style="--c:#1E9461">
-    <img src="img/svc/medical.jpg" alt="A paramedic at the scene of a roadside crash at sunset" loading="lazy" style="object-position:25% 50%">
-    <div class="pc-b"><div class="pc-t"><i></i>Medical<span>2027</span></div><h3>Medical emergencies spotted, and the right help alerted within seconds.</h3><a href="https://medical.flytambora.com">Learn more about medical <span aria-hidden="true">→</span></a></div>
-   </article>
-   <article class="pc rv" style="--c:#5B8FE0">
-    <img src="img/svc/security.jpg" alt="Aerial view of a smash-and-grab on a parked car" loading="lazy" style="object-position:50% 50%">
-    <div class="pc-b"><div class="pc-t"><i></i>Security<span>2027</span></div><h3>Alarms answered and crime caught as it happens, with eyes on the scene first.</h3><a href="https://security.flytambora.com">Learn more about security <span aria-hidden="true">→</span></a></div>
-   </article>
-   <article class="pc rv" style="--c:#F2B705">
-    <img src="img/svc/fire.jpg" alt="Firefighters spraying water on a bush fire" loading="lazy" style="object-position:88% 50%">
-    <div class="pc-b"><div class="pc-t"><i></i>Firefighting<span>2028</span></div><h3>Smoke spotted early, firefighters alerted, and mountain rescues supported.</h3><a href="https://fire.flytambora.com">Learn more about firefighting <span aria-hidden="true">→</span></a></div>
-   </article>
+<!-- 4. THE PLATFORM -->
+<section class="plat" id="platform">
+ <div class="plat-in">
+  <div class="rv">
+   <span class="nk">TamboraAI · The platform</span>
+   <h2>Intelligence that sees, understands and responds.</h2>
   </div>
- </div>
-</section>
-
-<!-- SAGWIC BAND -->
-<!-- WHY SOFTWARE -->
-<section class="ed">
- <div class="ed-in">
-  <div><span class="nk">Why software</span><h2>A drone is only as good as <b>what it understands.</b></h2></div>
-  <div class="ed-copy">
-   <p>Tambora is, at its core, a robotics and drone company. Building the aircraft made one thing clear: a drone is only as valuable as its understanding of what it sees. For that reason, we have invested considerable time in the software that operates within every Tambora drone.</p>
-   <p>TamboraAI integrates with our own fleet and with existing camera networks, interprets each scene and determines when human attention is required. When it is, the relevant responder receives the nature of the incident, its location and the fastest route to it.</p>
-   <p>Drones remain essential where fixed cameras cannot reach: a fire line on a ridge, a hiker off the trail, an unlit stretch of road. Because a single platform supports every service, each flight strengthens the system as a whole.</p>
+  <div class="rv">
+   <p>TamboraAI is the software platform behind every Tambora service. It turns live video from our drones and connected cameras into verified, actionable intelligence, so responders act sooner and partners understand their environment at all times.</p>
+   <p>Most camera networks record far more than any team can review. TamboraAI analyses every frame in real time, recognises what matters and routes it to the right people with the context they need. The result is not more footage, but fewer blind spots.</p>
   </div>
  </div>
  <div class="steps">
-  <div class="step"><span class="n">01 · Connect</span><h3>Plug in any camera.</h3><p>Drones, CCTV, street poles and patrol vehicles feed into a single platform. Partners retain their existing infrastructure, and every camera within it becomes more valuable.</p><div class="src"><span>Drones</span><span>CCTV</span><span>Vehicle cams</span></div></div>
-  <div class="step"><span class="n">02 · Understand</span><h3>Know what’s real.</h3><p>The system tracks people, vehicles, fire and smoke in real time and establishes a baseline for each site. Partners maintain a continuous, accurate picture of activity, not only during emergencies.</p><div class="src"><span>Detection</span><span>Tracking</span><span>Live picture</span></div></div>
-  <div class="step"><span class="n">03 · Respond</span><h3>Act now. Report weekly.</h3><p>Verified incidents are routed directly to medical, security or fire teams with live video and precise location data. Each week, partners receive a structured report on incidents, activity and trends across their area.</p><div class="src"><span>Alerts</span><span>Routing</span><span>Weekly reports</span></div></div>
+  <div class="step rv"><span class="n">01 · Connect</span><h3>Plug in any camera.</h3><p>Drones, CCTV, street poles and patrol vehicles feed into a single platform. Partners keep their existing infrastructure, and every camera in it becomes more valuable.</p><div class="src"><span>Drones</span><span>CCTV</span><span>Vehicle cams</span></div></div>
+  <div class="step rv"><span class="n">02 · Understand</span><h3>Know what’s real.</h3><p>The system tracks people, vehicles, fire and smoke in real time and learns the baseline of each site, so partners have an accurate picture of activity, not only during emergencies.</p><div class="src"><span>Detection</span><span>Tracking</span><span>Live picture</span></div></div>
+  <div class="step rv"><span class="n">03 · Respond</span><h3>Act now. Report weekly.</h3><p>Verified incidents go straight to medical, security or fire teams with live video and an exact location. Each week, partners get a structured report on incidents, activity and trends.</p><div class="src"><span>Alerts</span><span>Routing</span><span>Weekly reports</span></div></div>
+ </div>
+ <div class="caps">
+  <div class="cap rv"><span class="t">Computer vision</span><h3>Real-time detection</h3><p>Identifies people, vehicles, smoke, fire and unusual behaviour in every frame, day and night.</p></div>
+  <div class="cap rv"><span class="t">Camera integration</span><h3>Works with existing networks</h3><p>Connects CCTV, perimeter and vehicle cameras alongside our drones, without replacing what is already installed.</p></div>
+  <div class="cap rv"><span class="t">Context</span><h3>Knows what normal looks like</h3><p>Learns the baseline of every site, so genuine anomalies stand out and false alarms fall away.</p></div>
+  <div class="cap rv"><span class="t">Autonomous flight</span><h3>Flies with precision</h3><p>Plans its route, avoids obstacles and returns to its dock independently, under licensed supervision.</p></div>
+  <div class="cap rv"><span class="t">Response</span><h3>Verified, then routed</h3><p>Assesses each event, confirms it, and alerts the right responder with live video and an exact location.</p></div>
+  <div class="cap rv"><span class="t">Reporting</span><h3>Intelligence, not just alerts</h3><p>A structured weekly report on incidents, activity and emerging patterns for every partner.</p></div>
  </div>
 </section>
 
-<section class="bband sband">
- <a class="bb-in" href="https://sagwic.com" target="_blank" rel="noopener">
-  <span class="bb-tag"><svg class="sg-eyes" viewBox="0 0 120 50" aria-hidden="true"><circle cx="28" cy="25" r="20" fill="none" stroke="#fff" stroke-width="7"/><circle cx="92" cy="25" r="20" fill="none" stroke="#fff" stroke-width="7"/><path d="M48 22 Q60 12 72 22" fill="none" stroke="#fff" stroke-width="7"/><circle class="sg-p" cx="28" cy="25" r="6" fill="#fff"/><circle class="sg-p" cx="92" cy="25" r="6" fill="#fff"/></svg>SAGWIC.COM</span>
-  <span class="bb-t">We're always looking for <b>people who build.</b></span>
-  <span class="sb-btn">Join the team <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M12 5l7 7-7 7"/></svg></span>
- </a>
+<!-- 5. ONE PLATFORM, THREE SERVICES -->
+<section class="pil" id="pillars">
+ <div class="w pn-in">
+  <span class="tag all rv"><span class="tm"><svg viewBox="22 34 156 142"><path d="M22 34H93V176H67V62H22Z M107 34H178V62H133V176H107Z"/></svg><b><i></i><i></i><i></i><i></i></b></span>One platform, every service</span>
+  <h2 class="md rv">One brain, three services.</h2>
+  <p class="mstate rv">To bring autonomy to the services society depends on.</p>
+  <p class="lead rv">Medical, security and firefighting ask different questions of the same scene. TamboraAI answers all of them, so what it learns on a highway at night sharpens how it reads an estate perimeter.</p>
+  <div class="pil-grid pc-grid">
+   <article class="pc rv" style="--c:#1E9461">
+    <img src="img/svc/medical.jpg" alt="A paramedic at the scene of a roadside crash at sunset" loading="lazy" style="object-position:25% 50%">
+    <div class="pc-b"><div class="pc-t"><i></i>Medical<span>2027</span></div><h3>Medical emergencies spotted, and the right help alerted within seconds.</h3></div>
+   </article>
+   <article class="pc rv" style="--c:#5B8FE0">
+    <img src="img/svc/security.jpg" alt="Aerial view of a smash-and-grab on a parked car" loading="lazy" style="object-position:50% 50%">
+    <div class="pc-b"><div class="pc-t"><i></i>Security<span>2027</span></div><h3>Alarms answered and crime caught as it happens, with eyes on the scene first.</h3></div>
+   </article>
+   <article class="pc rv" style="--c:#F2B705">
+    <img src="img/svc/fire.jpg" alt="Firefighters spraying water on a bush fire" loading="lazy" style="object-position:88% 50%">
+    <div class="pc-b"><div class="pc-t"><i></i>Firefighting<span>2028</span></div><h3>Smoke spotted early, firefighters alerted, and mountain rescues supported.</h3></div>
+   </article>
+   <div class="br-row rv">
+    <p>Each service has its own home.</p>
+    <div class="br-b">
+     <button class="br-btn pri" type="button" data-ti-open="1">Replay the intro</button>
+     <a class="br-btn" style="--c:var(--s1)" href="https://security.flytambora.com"><i></i>Tambora Security</a>
+     <a class="br-btn" style="--c:var(--s2)" href="https://medical.flytambora.com"><i></i>Tambora Medical</a>
+     <a class="br-btn" style="--c:var(--s3)" href="https://fire.flytambora.com"><i></i>Tambora Fire</a>
+    </div>
+   </div>
+  </div>
+ </div>
 </section>
+
+<!-- 6. BUILT WITHIN AFRICA, PEOPLE IN CHARGE -->
+<section class="trust" id="trust">
+ <div class="trust-in">
+  <span class="tag all rv"><span class="tm"><svg viewBox="22 34 156 142"><path d="M22 34H93V176H67V62H22Z M107 34H178V62H133V176H107Z"/></svg><b><i></i><i></i><i></i><i></i></b></span>How we build it</span>
+  <h2 class="rv">Built within Africa, with people in charge.</h2>
+  <div class="trust-g">
+   <div class="tr rv" style="--c:var(--s2)">
+    <h3>Engineered within Africa</h3>
+    <p>TamboraAI is built in Africa and trained on the environments it serves: our highways, suburbs and townships, our light, our weather and our fire seasons. Models trained elsewhere do not recognise these conditions.</p>
+    <p>We start here, but we don’t stop here. A system that works in Africa’s hardest conditions is ready for anywhere, and ours improves with every patrol, every connected camera and every incident it helps resolve.</p>
+   </div>
+   <div class="tr rv" style="--c:var(--s1)">
+    <h3>Governance and oversight</h3>
+    <p>Licensed remote pilots supervise every flight and can intervene at any moment, and every high-risk decision is made by a person. TamboraAI gives responders better information, sooner. It doesn’t replace their judgement.</p>
+    <p>Privacy is designed in: people and property not involved in an incident are blurred, footage is shared only with those who need it to respond, and data handling is built around POPIA.</p>
+   </div>
+  </div>
+  <p class="sum rv">One platform. Every camera. <span>Smarter with every flight.</span></p>
+ </div>
+</section>
+
+<!-- 7. R&D ROADMAP -->
+<section class="robo" id="robotics">
+ <div class="robo-in">
+  <div class="robo-head">
+   <div>
+    <span class="tag all rv"><span class="tm"><svg viewBox="22 34 156 142"><path d="M22 34H93V176H67V62H22Z M107 34H178V62H133V176H107Z"/></svg><b><i></i><i></i><i></i><i></i></b></span>R&amp;D roadmap</span>
+    <h2 class="rv">Software first. Then the aircraft.</h2>
+   </div>
+   <div class="rv">
+    <p>At its core, Tambora is a robotics company, and we’re designing our own autonomous aircraft for essential services. They launch once TamboraAI is fully trained, so every aircraft flies with software that already knows the job.</p>
+    <p>Each service gets an aircraft built for the work only a machine in the air can do.</p>
+   </div>
+  </div>
+  <ol class="road rv">
+   <li class="now"><span>Now</span><b>TamboraAI</b>Training the software on real cameras and patrol drones.</li>
+   <li><span>Next</span><b>Tambora aircraft</b>Our own hardware, launched once the software is fully trained.</li>
+  </ol>
+  <div class="robo-g">
+   <figure class="rb rv" style="--c:var(--s1)">
+    <svg viewBox="0 0 220 140" aria-hidden="true">
+     <path class="ln" d="M40 44 86 54M180 44 134 54M90 70l-5 13M130 70l5 13M78 83h16M126 83h16"/>
+     <path class="ln bd" d="M76 54 92 46H128L144 54 136 70H84Z"/><path class="ln" d="M92 58H128" stroke-width="2" opacity=".5"/>
+     <rect class="ln" x="104" y="39" width="12" height="7" rx="2"/><circle class="rb-strobe" cx="110" cy="42.5" r="2.6"/>
+     <path class="ln" d="M110 70v6"/><circle class="ln bd" cx="110" cy="86" r="10"/><circle class="fl" cx="110" cy="86" r="4"/>
+     <rect class="ln" x="36" y="32" width="8" height="12" rx="2"/><rect class="ln" x="176" y="32" width="8" height="12" rx="2"/>
+     <ellipse class="ti-blade fl" cx="40" cy="30" rx="30" ry="3"/><ellipse class="ti-blade fl" cx="180" cy="30" rx="30" ry="3" style="animation-delay:-.07s"/>
+    </svg>
+    <figcaption><b><i></i>Security · speed and endurance</b>Aircraft built for speed when an emergency hits, with longer flight time on every patrol.</figcaption>
+   </figure>
+   <figure class="rb rv" style="--c:var(--s2)">
+    <svg viewBox="0 0 220 140" aria-hidden="true">
+     <path class="ln" d="M68 38 90 52M152 38 130 52" opacity=".45"/>
+     <rect class="ln" x="64" y="26" width="7" height="10" rx="2" opacity=".45"/><rect class="ln" x="149" y="26" width="7" height="10" rx="2" opacity=".45"/>
+     <ellipse class="ti-blade fl" cx="67.5" cy="24" rx="22" ry="2.6" opacity=".45"/><ellipse class="ti-blade fl" cx="152.5" cy="24" rx="22" ry="2.6" opacity=".45" style="animation-delay:-.05s"/>
+     <path class="ln" d="M28 46 82 56M192 46 138 56M88 70l-9 28M132 70l9 28M70 98h20M130 98h20"/>
+     <rect class="ln bd" x="80" y="46" width="60" height="25" rx="10"/><path class="ln" d="M110 52v13M103.5 58.5h13" stroke-width="3.4"/>
+     <rect class="ln" x="23" y="30" width="9" height="16" rx="2"/><rect class="ln" x="188" y="30" width="9" height="16" rx="2"/>
+     <ellipse class="ti-blade fl" cx="27.5" cy="28" rx="27" ry="3.2"/><ellipse class="ti-blade fl" cx="27.5" cy="34" rx="22" ry="2.4" style="animation-delay:-.04s"/>
+     <ellipse class="ti-blade fl" cx="192.5" cy="28" rx="27" ry="3.2" style="animation-delay:-.07s"/><ellipse class="ti-blade fl" cx="192.5" cy="34" rx="22" ry="2.4" style="animation-delay:-.1s"/>
+     <path class="ln" d="M110 71v11" stroke-dasharray="3 3"/><rect class="ln bd" x="92" y="82" width="36" height="24" rx="7"/>
+     <path class="ln" d="M96 95h7l3-7 4 13 3-9 2 3h9" stroke-width="2.4"/>
+    </svg>
+    <figcaption><b><i></i>Medical · disaster delivery</b>Delivers what’s needed in an immediate medical disaster, with every flight coordinated through one autonomous communication system.</figcaption>
+   </figure>
+   <figure class="rb rv" style="--c:var(--s3)">
+    <svg viewBox="0 0 220 140" aria-hidden="true">
+     <path class="ln" d="M56 38H164M70 38v-6M150 38v-6M98 48l-4-10M122 49l4-11"/>
+     <path class="ln bd" d="M42 60C42 52 56 48 78 48L160 52C170 53 177 56 180 60C177 64 170 67 160 68L78 72C56 72 42 68 42 60Z"/>
+     <path class="ln" d="M158 52 170 30H181L175 56"/><path class="ln" d="M180 60h6"/><ellipse class="ti-bladev fl" cx="189" cy="60" rx="2.6" ry="15"/>
+     <rect class="ln bd" x="88" y="70" width="48" height="16" rx="6"/><path class="ln" d="M96 78h32" stroke-width="2" opacity=".5"/>
+     <g class="rb-drops"><path class="fl" d="M104 96c0 3-4 3-4 0s2-5 2-5 2 2 2 5z"/><path class="fl" d="M114 102c0 3-4 3-4 0s2-5 2-5 2 2 2 5z"/><path class="fl" d="M124 96c0 3-4 3-4 0s2-5 2-5 2 2 2 5z"/></g>
+     <rect class="ln" x="66" y="26" width="8" height="7" rx="2"/><rect class="ln" x="146" y="26" width="8" height="7" rx="2"/>
+     <ellipse class="ti-blade fl" cx="70" cy="24" rx="24" ry="2.8"/><ellipse class="ti-blade fl" cx="150" cy="24" rx="24" ry="2.8" style="animation-delay:-.07s"/>
+    </svg>
+    <figcaption><b><i></i>Firefighting · night water drops</b>Carries water to fires at night, when it’s illegal for helicopters to fly.</figcaption>
+   </figure>
+  </div>
+  <p class="robo-note rv">Drawings show our design direction, not final aircraft. Hardware launches after TamboraAI is fully trained.</p>
+ </div>
+</section>
+
 <div class="cdw" id="demo"><div class="cd"><div class="cal"><span>OCT</span><b>2027</b><small>Cape Town</small></div><div><span class="nk">Tambora demo day</span><h3>Seeing is believing.</h3><p>Tambora’s first public demonstration of autonomous drones, held in Cape Town. Attendees will see autonomous technology for essential services in action. Entry is free for all community members.</p></div><a class="cd-b" href="#join">Get your free spot →</a></div></div>
 
+
+<div class="jm" id="jm" role="dialog" aria-modal="true" aria-label="Join the Tambora community" hidden>
+ <div class="jm-back" data-jm-close></div>
+ <div class="jm-box">
+  <button class="jm-x" type="button" data-jm-close aria-label="Close">Close</button>
 <section class="dd" id="join">
  <div class="w">
   <div class="dd-card">
@@ -696,6 +1088,9 @@ html{scroll-padding-top:24px}
  </div>
 </section>
 
+ </div>
+</div>
+
 <!-- 12. CLOSE -->
 <div class="endbar"><i></i><i></i><i></i><i></i></div>
 <footer>
@@ -706,12 +1101,11 @@ html{scroll-padding-top:24px}
      <span class="top"><svg viewBox="22 34 156 142" aria-hidden="true"><path fill="#0B1118" d="M22 34H93V176H67V62H22Z M107 34H178V62H133V176H107Z"/></svg><span class="wm">TAMBORA</span></span>
      <span class="stripe"><i></i><i></i><i></i><i></i></span>
     </a>
-    <p>Autonomous drones for essential services: medical, security and firefighting.</p>
+    <p>A robotics company that believes in software. TamboraAI helps cameras spot emergencies and send help.</p>
    </div>
    <div class="ft-cols">
-    <div class="ft-col"><h4>Tambora</h4><a href="#why">Why we exist</a><a href="#brain">TamboraAI, the brain</a><a href="#demo">Demo day · Oct 2027</a></div>
-    <div class="ft-col"><h4>What we automate</h4><a href="https://medical.flytambora.com" style="--c:var(--s2)"><i class="dot"></i>Medical <span class="soon">2027</span></a><a href="https://security.flytambora.com" style="--c:var(--s1)"><i class="dot"></i>Security <span class="soon">2027</span></a><a href="https://fire.flytambora.com" style="--c:var(--s3)"><i class="dot"></i>Firefighting <span class="soon">2028</span></a></div>
-    <div class="ft-col"><h4>Get in touch</h4><a href="#join">Keep me posted</a><a href="https://sagwic.com" target="_blank" rel="noopener">Join the team</a><a href="mailto:hello@flytambora.com">hello@flytambora.com</a><a href="privacy.html">Privacy</a></div>
+    <div class="ft-col"><h4>Tambora</h4><a href="#why">Who we are</a><a href="#platform">The platform</a><a href="#robotics">R&amp;D roadmap</a><a href="#" data-ti-open="1">Our branches</a><a href="#demo">Demo day · Oct 2027</a></div>
+    <div class="ft-col"><h4>Get in touch</h4><a href="#join">Keep me posted</a><a href="mailto:hello@flytambora.com">hello@flytambora.com</a><a href="privacy.html">Privacy</a></div>
    </div>
   </div>
   <div class="ft-bot"><span>© 2026 Tambora Technologies (Pty) Ltd · South Africa</span><span>flytambora.com</span></div>
@@ -747,76 +1141,6 @@ html{scroll-padding-top:24px}
 </script>
 
 </div>
-<div class="bx" id="bx" aria-hidden="true" role="dialog" aria-label="Inside TamboraAI">
- <div class="bx-portal"></div>
- <svg class="bx-net" id="bx-net" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"></svg>
- <div class="bx-scan"></div>
- <button class="bx-exit" id="bx-exit"><span>Exit the brain</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
- <div class="bx-body">
-<section class="brain bx-brain" id="brain">
- <div class="w">
-  <div class="bxa">
-   <figure class="bxa-fig"><img src="img/brain.png" alt="TamboraAI, shown as a glowing blue brain" width="1150" height="950"></figure>
-   <div class="bxa-txt">
-    <span class="bxa-k">TamboraAI · The platform</span>
-    <h2>Intelligence that sees, understands and responds.</h2>
-    <p class="bxa-lead">TamboraAI is the software platform behind every Tambora service. It turns live video from our drones and connected cameras into verified, actionable intelligence, so responders act sooner and partners understand their environment at all times.</p>
-   </div>
-  </div>
-  <div class="bxb">
-   <span class="bxa-k">How it helps</span>
-   <p>Most camera networks record far more than any team can review. TamboraAI closes that gap. It analyses every frame in real time, recognises what matters, and routes it to the right people with the context they need to act.</p>
-   <p>The result is not more footage, but fewer blind spots: faster response when an incident occurs, and a clear, continuous picture of activity when nothing does.</p>
-  </div>
-  <div class="bxc">
-   <div class="trait"><span class="t">Computer vision</span><h3>Real-time detection.</h3><p>Identifies people, vehicles, smoke, fire and unusual behaviour in every frame, day and night.</p></div>
-   <div class="trait"><span class="t">Camera integration</span><h3>Works with existing networks.</h3><p>Connects CCTV, perimeter and vehicle cameras alongside our drones, without replacing what is already installed.</p></div>
-   <div class="trait"><span class="t">Context</span><h3>Knows what normal looks like.</h3><p>Learns the baseline of every site, so genuine anomalies stand out and false alarms fall away.</p></div>
-   <div class="trait"><span class="t">Autonomous flight</span><h3>Flies with precision.</h3><p>Plans its route, avoids obstacles and returns to its dock independently, under licensed supervision.</p></div>
-   <div class="trait"><span class="t">Response</span><h3>Verified, then routed.</h3><p>Assesses each event, confirms it, and alerts the right responder with live video and an exact location.</p></div>
-   <div class="trait"><span class="t">Reporting</span><h3>Intelligence, not just alerts.</h3><p>Delivers a structured weekly report on incidents, activity and emerging patterns for every partner.</p></div>
-  </div>
-  <div class="bxb two">
-   <div>
-    <span class="bxa-k">One platform, every service</span>
-    <p>Medical, security and firefighting ask different questions of the same scene. TamboraAI answers all of them on a single platform, so every capability built for one service strengthens the others.</p>
-    <p>What the system learns on a highway at night sharpens how it reads an estate perimeter. Capability scales across services without duplication.</p>
-   </div>
-   <div>
-    <span class="bxa-k">Engineered for South Africa</span>
-    <p>TamboraAI is trained on the environments it serves: our highways, suburbs and townships, our light, our weather and our fire seasons. Models trained elsewhere do not recognise these conditions.</p>
-    <p>Ours improves with every patrol, every connected camera and every incident it helps resolve.</p>
-   </div>
-  </div>
-  <div class="bxb">
-   <span class="bxa-k">Governance and oversight</span>
-   <p>Autonomy without accountability is not an option. Licensed remote pilots supervise every flight and can intervene at any moment, and every high-risk decision is made by a person. TamboraAI exists to give responders better information, sooner, not to replace their judgement.</p>
-   <p>Privacy is designed in from the start. People and property not involved in an incident are blurred, footage is shared only with those who need it to respond, and data handling is built around South Africa’s privacy law, POPIA.</p>
-  </div>
-  <p class="br-sum">One platform. Every camera. Smarter with every flight.</p>
- </div>
-</section>
-</div>
-</div>
-<script>
-(function(){
- var bx=document.getElementById('bx'),net=document.getElementById('bx-net'),band=document.getElementById('bb-toggle'),arrow=band.querySelector('.bb-arrow'),ex=document.getElementById('bx-exit'),body=bx.querySelector('.bx-body');
- function weave(cx,cy){var h='';
-  for(var i=0;i<46;i++){var x=Math.random()*1000,y=Math.random()*1000,mx=(cx+x)/2+(Math.random()-.5)*180,my=(cy+y)/2+(Math.random()-.5)*180;
-   var l1=Math.round(Math.hypot(mx-cx,my-cy))+40,l2=Math.round(Math.hypot(x-mx,y-my))+40;
-   h+='<line x1="'+cx.toFixed(0)+'" y1="'+cy.toFixed(0)+'" x2="'+mx.toFixed(0)+'" y2="'+my.toFixed(0)+'" style="--l:'+l1*2+';transition-delay:'+(.3+Math.random()*.35).toFixed(2)+'s"/>';
-   h+='<line x1="'+mx.toFixed(0)+'" y1="'+my.toFixed(0)+'" x2="'+x.toFixed(0)+'" y2="'+y.toFixed(0)+'" style="--l:'+l2*2+';transition-delay:'+(.55+Math.random()*.4).toFixed(2)+'s"/>';
-   h+='<circle cx="'+x.toFixed(0)+'" cy="'+y.toFixed(0)+'" r="2.4" style="animation-delay:'+(Math.random()*2.4).toFixed(2)+'s"/>'}
-  net.innerHTML=h}
- function origin(){var r=arrow.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;bx.style.setProperty('--x',x+'px');bx.style.setProperty('--y',y+'px');weave(x/innerWidth*1000,y/innerHeight*1000)}
- function enter(){origin();bx.classList.remove('closing');void bx.offsetWidth;document.body.classList.add('bx-on','bx-lock');bx.classList.add('on');bx.setAttribute('aria-hidden','false');body.scrollTop=0;setTimeout(function(){ex.focus({preventScroll:true})},1200)}
- function exit(){bx.classList.add('closing');bx.classList.remove('on');document.body.classList.remove('bx-on');setTimeout(function(){document.body.classList.remove('bx-lock');bx.classList.remove('closing');bx.setAttribute('aria-hidden','true');band.focus({preventScroll:true})},1300)}
- function toBand(){var r=band.getBoundingClientRect();window.scrollTo({top:scrollY+r.top-innerHeight/2+r.height/2,behavior:'instant'})}
- band.addEventListener('click',enter);ex.addEventListener('click',exit);
- document.addEventListener('keydown',function(e){if(e.key==='Escape'&&bx.classList.contains('on'))exit()});
- document.querySelectorAll('[data-open-brain]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();toBand();setTimeout(enter,80)})});
-})();
-</script>
 <script>{
 const v=document.getElementById('scanVid'),tabs=[...document.querySelectorAll('#scanTabs .tab')],lbl=document.getElementById('scanLbl');
 if(v&&tabs.length){
@@ -826,4 +1150,111 @@ if(v&&tabs.length){
  tabs.forEach((t,i)=>t.addEventListener('click',()=>{v.currentTime=starts[i]+0.05;cur=i;mark(i);v.play&&v.play().catch(()=>{})}));
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}
 }}</script>
+<script id="jm-js">
+{
+ const jm=document.getElementById('jm'), root=document.documentElement; let last=null;
+ function openJ(e){if(e)e.preventDefault();last=document.activeElement;jm.hidden=false;root.classList.add('jm-on');setTimeout(()=>{const n=document.getElementById('inv-name');n&&n.focus({preventScroll:true})},350)}
+ function closeJ(){jm.hidden=true;root.classList.remove('jm-on');last&&last.focus&&last.focus({preventScroll:true})}
+ document.querySelectorAll('a[href="#join"]').forEach(a=>a.addEventListener('click',openJ));
+ jm.querySelectorAll('[data-jm-close]').forEach(b=>b.addEventListener('click',closeJ));
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&!jm.hidden)closeJ()});
+}
+</script>
+<script id="ti-js">
+{
+ const N=6, ti=document.getElementById('ti'), root=document.documentElement;
+ const track=document.getElementById('ti-track'), drone=document.getElementById('ti-drone'), fill=document.getElementById('ti-fill');
+ const bgs=[...ti.querySelectorAll('.ti-bg')], slides=[...ti.querySelectorAll('.ti-slide')], designs=[...drone.querySelectorAll('.ti-d')];
+ const hint=document.getElementById('ti-hintText');
+ /* slide colours: Tambora, Security, Medical, Fire, Sagwic, TamboraAI */
+ const COL=['#101116','#2457A6','#1E9461','#F2B705','#7C5CFF','#0A1730'], DARK=[3];
+ const touch=matchMedia('(pointer:coarse)').matches; if(!touch)ti.classList.add('ti-desk');
+ const pos=i=>22+i*62/(N-1);
+ const nodes=[];
+ for(let i=0;i<N;i++){const n=document.createElement('div');n.className='ti-node';n.style.top=pos(i)+'%';track.insertBefore(n,drone);nodes.push(n)}
+ let cur=0, busy=false;
+ root.classList.add('ti-lock');
+
+ function ink(){ti.classList.toggle('ti-dark',DARK.includes(cur));ti.style.setProperty('--sbg',COL[cur])}
+ function design(){designs.forEach(d=>d.classList.toggle('on',+d.dataset.k===cur))}
+ function render(){
+  drone.style.top=pos(cur)+'%';
+  fill.style.height=(pos(cur)-22)+'%';
+  nodes.forEach((n,i)=>n.classList.toggle('past',i<=cur));
+  slides.forEach((s,i)=>{s.classList.toggle('on',i===cur);s.classList.toggle('up',i<cur)});
+  hint.textContent=cur===N-1?(touch?'Swipe up to enter':'Scroll to enter'):(touch?'Swipe up':'Scroll down');
+ }
+ function go(d){
+  if(busy)return;
+  if(cur===N-1&&d>0){finish();return}
+  const n=cur+d; if(n<0||n>=N)return;
+  busy=true; const prev=cur; cur=n;
+  track.classList.add('ti-moving');
+  render();
+  /* the drone travels as itself, then rebuilds into the next application on arrival */
+  setTimeout(design,560);
+  setTimeout(()=>{
+   track.classList.remove('ti-moving');
+   nodes[cur].classList.remove('ping');void nodes[cur].offsetWidth;nodes[cur].classList.add('ping');
+   const r=drone.getBoundingClientRect();
+   const b=d>0?bgs[cur]:bgs[prev];
+   b.style.setProperty('--cx',(r.left+r.width/2)+'px');b.style.setProperty('--cy',(r.top+r.height*.45)+'px');
+   requestAnimationFrame(()=>{b.classList.toggle('on',d>0);ink()});
+  },700);
+  setTimeout(()=>busy=false,1500);
+ }
+ /* hand over to the site: the whole hero opens out of the drone, like every other stop */
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let ending=false;
+ function finish(){
+  if(ending)return; ending=true;
+  const site=document.getElementById('site');
+  root.style.scrollBehavior='auto';scrollTo(0,0);root.style.scrollBehavior='';
+  const done=()=>{ti.classList.add('ti-gone');ti.style.visibility='hidden';root.classList.remove('ti-lock');ending=false};
+  if(reduce||!site){done();return}
+  const r=drone.getBoundingClientRect(), x=r.left+r.width/2, y=r.top+r.height*.45;
+  const R=Math.ceil(Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y)))+4;
+  Object.assign(site.style,{position:'relative',zIndex:'1001',clipPath:`circle(0px at ${x}px ${y}px)`});
+  void site.offsetWidth;
+  site.style.transition='clip-path 1s cubic-bezier(.6,0,.2,1)';
+  site.style.clipPath=`circle(${R}px at ${x}px ${y}px)`;
+  setTimeout(()=>{done();Object.assign(site.style,{transition:'',clipPath:'',zIndex:'',position:''})},1020);
+ }
+ /* reopen the intro (the site's way back to the branches), optionally at a given stop */
+ function open(at){
+  at=at||0; cur=at;
+  bgs.forEach((b,i)=>{b.style.removeProperty('--cx');b.style.removeProperty('--cy');b.classList.toggle('on',i>0&&i<=at)});
+  ink();design();render();
+  ti.style.visibility='';root.classList.add('ti-lock');
+  requestAnimationFrame(()=>ti.classList.remove('ti-gone'));
+ }
+ document.getElementById('ti-next').addEventListener('click',()=>go(1));
+ document.getElementById('ti-skip').addEventListener('click',finish);
+ document.getElementById('ti-enter').addEventListener('click',finish);
+ document.querySelectorAll('[data-ti-open]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open(+a.dataset.tiOpen||0)}));
+
+ let acc=0,wl=0;
+ ti.addEventListener('wheel',e=>{
+  e.preventDefault();
+  const now=Date.now(); if(now<wl)return;
+  acc+=e.deltaY+e.deltaX;
+  if(Math.abs(acc)>30){go(acc>0?1:-1);acc=0;wl=now+1300}
+ },{passive:false});
+ let x0=0,y0=0,down=false;
+ ti.addEventListener('pointerdown',e=>{if(e.target.closest('button,a'))return;down=true;x0=e.clientX;y0=e.clientY});
+ ti.addEventListener('pointerup',e=>{
+  if(!down)return;down=false;
+  const dx=x0-e.clientX,dy=y0-e.clientY,ax=Math.abs(dx),ay=Math.abs(dy);
+  if(Math.max(ax,ay)<35)return;
+  go(ay>=ax?(dy>0?1:-1):(dx>0?1:-1));
+ });
+ ti.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+ addEventListener('keydown',e=>{
+  if(!root.classList.contains('ti-lock'))return;
+  if(['ArrowDown','ArrowRight','PageDown',' ','Enter'].includes(e.key)){if(e.key==='Enter'&&e.target.closest('button,a'))return;e.preventDefault();go(1)}
+  if(['ArrowUp','ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(-1)}
+ });
+ ink();design();render();
+}
+</script>
 </body></html>

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>See Tambora at work · Tambora</title>
+<meta name="description" content="Short illustrative films of TamboraAI at work: security, CCTV, insurance and medical.">
+<meta name="theme-color" content="#F2EFE9">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://see.flytambora.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tambora">
+<meta property="og:url" content="https://see.flytambora.com/">
+<meta property="og:title" content="See Tambora at work">
+<meta property="og:description" content="Four short films: drones and TamboraAI spotting trouble and sending help, in seconds. Security, CCTV, insurance and medical.">
+<meta property="og:image" content="https://see.flytambora.com/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stills from four Tambora example films with the headline See Tambora at work">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="See Tambora at work">
+<meta name="twitter:description" content="Drones and TamboraAI spotting trouble and sending help, in seconds.">
+<meta name="twitter:image" content="https://see.flytambora.com/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet">
+<style>
+/* plain: off-white like flytambora.com, one column, each film = label, video, what-it-does pop-up, sign-up */
+:root{color-scheme:light;--bg:#F2EFE9;--ink:#0B1118;--soft:#3F444C;--mute:#6E7076;--rule:rgba(11,17,24,.12)}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{background:var(--bg);scroll-padding-top:72px}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+header{position:sticky;top:0;z-index:5;background:rgba(242,239,233,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.bar{max-width:1000px;margin:0 auto;padding:0 max(4vw,16px);height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;letter-spacing:.02em}
+.tm{display:flex;flex-direction:column;gap:3px;width:24px;flex:none}
+.tm svg{width:24px;height:22px;fill:var(--ink);display:block}
+.tb{display:flex;gap:2px}.tb i{flex:1;height:3px;border-radius:2px}
+.hiw{font-size:15px;font-weight:600;text-decoration:none;padding:9px 14px;border-radius:999px;border:1px solid var(--rule)}
+.hiw:hover,.hiw:focus-visible{background:var(--ink);color:#fff}
+main{max-width:1000px;margin:0 auto;padding:0 max(4vw,16px) 40px}
+.film{padding:36px 0 44px;border-bottom:1px solid var(--rule)}
+.film:last-child{border-bottom:0}
+.lbl{font-size:clamp(17px,2vw,20px);font-weight:500;line-height:1.4;color:var(--soft)}
+.lbl i{display:inline-block;margin-right:10px;vertical-align:2px}
+.lbl b{color:var(--ink);font-weight:700}
+.lbl i,.pop-h i{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none;transform:translateY(-1px)}
+.vid{margin-top:16px;border-radius:14px;overflow:hidden;background:#05080F;aspect-ratio:16/9;box-shadow:0 14px 40px rgba(11,17,24,.16)}
+.vid video{display:block;width:100%;height:100%;object-fit:cover}
+.ctl{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--ink);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--rule)}
+.btn:hover{background:var(--c);color:#fff}
+.btn.ghost:hover{border-color:var(--c);background:transparent;color:var(--ink)}
+.btn:focus-visible,.x:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.btn:disabled{opacity:.6;cursor:default}
+.pop{margin:auto;width:min(460px,calc(100% - 32px));border:0;border-radius:16px;padding:22px 24px 18px;background:#fff;color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.3)}
+.pop::backdrop{background:rgba(11,17,24,.45)}
+.pop-h{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pop-h h3{display:flex;align-items:center;gap:10px;font-size:19px}
+.x{width:40px;height:40px;border-radius:50%;border:1px solid var(--rule);background:#fff;font-size:22px;line-height:1;cursor:pointer;color:var(--ink)}
+.steps{list-style:none;margin-top:12px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:30px 110px minmax(0,1fr);gap:6px;padding:11px 0;border-top:1px solid var(--rule);font-size:15px;counter-increment:s}
+.steps li::before{content:"0" counter(s);font-size:13px;font-weight:700;color:var(--c);padding-top:1px}
+.steps span{color:var(--soft)}
+.su{margin-top:22px}
+.su-t{font-size:15px;color:var(--soft)}
+.su-t b{color:var(--ink)}
+.su-g{display:grid;grid-template-columns:1.3fr 1fr 1fr auto;gap:10px;margin-top:12px;align-items:end}
+.su label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:var(--soft)}
+.su input{font:16px Inter,sans-serif;color:var(--ink);background:#fff;border:1px solid rgba(11,17,24,.18);border-radius:10px;min-height:44px;padding:0 12px}
+.su input::placeholder{color:rgba(11,17,24,.38)}
+.su input:focus{outline:none;border-color:var(--c)}
+.su input.bad{border-color:#C0392B}
+.su-msg{margin-top:8px;font-size:14px;color:#17834F;min-height:1em}
+.su-msg.err{color:#C0392B}
+.su.done .su-g{display:none}
+/* full-width colour bar for each film's heading */
+main.films{max-width:none;padding:0 0 40px}
+.film{padding:0 0 44px;border-bottom:0}
+.in{max-width:1000px;margin:0 auto;padding:0 max(4vw,16px)}
+.lbar{background:var(--bar);color:#fff;padding:16px 0;position:sticky;top:60px;z-index:3}
+.lbar .lbl{color:rgba(255,255,255,.85)}
+.lbar .lbl b{color:#fff}
+.lbar .lbl i{background:#fff;opacity:.9}
+.film .vid{margin-top:22px}
+@media (max-width:760px){.lbar{padding:12px 0}.film{padding:0 0 34px}}
+.val{list-style:none;margin-top:12px}
+.val li{display:flex;flex-direction:column;gap:2px;padding:12px 0 12px 18px;border-top:1px solid var(--rule);position:relative}
+.val li::before{content:"";position:absolute;left:0;top:19px;width:8px;height:8px;border-radius:50%;background:var(--c)}
+.val b{font-size:15px}
+.val span{font-size:14px;color:var(--soft);line-height:1.5}
+.pop{max-height:calc(100vh - 32px);overflow:auto}
+/* big "Powered by flytambora.com" band under the header */
+.pwr{display:block;text-align:center;text-decoration:none;padding:clamp(22px,4vw,40px) 16px;font-size:clamp(28px,5.4vw,60px);line-height:1.05;letter-spacing:-.03em;border-bottom:1px solid var(--rule)}
+.pwr span{font-weight:500;color:var(--soft)}
+.pwr b{font-weight:800;color:var(--ink)}
+.pwr:hover b,.pwr:focus-visible b{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}
+.su-fine{margin-top:6px;font-size:13px;color:var(--mute)}
+.lnk{font:inherit;color:var(--ink);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+.lnk:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.priv p{margin-top:12px;font-size:14px;color:var(--soft);line-height:1.55}
+.priv b{color:var(--ink)}
+footer{max-width:1000px;margin:0 auto;padding:22px max(4vw,16px) 40px;color:var(--mute);font-size:13px;border-top:1px solid var(--rule)}
+@media (max-width:760px){.su-g{grid-template-columns:minmax(0,1fr)}.steps li{grid-template-columns:28px minmax(0,1fr)}.steps li span{grid-column:2}.film{padding:26px 0 34px}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+ <a class="brand" href="https://flytambora.com" aria-label="Tambora home"><span class="tm"><svg viewBox="22 34 156 142" aria-hidden="true"><path d="M22 34H93V176H67V62H22Z M107 34H178V62H133V176H107Z"/></svg><span class="tb" aria-hidden="true"><i style="background:#2457A6"></i><i style="background:#1E9461"></i><i style="background:#F2B705"></i><i style="background:#7C5CFF"></i></span></span>TAMBORA</a>
+ <a class="hiw" href="https://flytambora.com/#sees">How it works</a>
+</div></header>
+<a class="pwr" href="https://flytambora.com"><span>Powered by</span> <b>flytambora.com</b></a>
+<main class="films">
+ <section class="film" id="cctv" style="--c:#3A63C9;--bar:#0F1E3D" aria-labelledby="h-cctv">
+  <div class="lbar"><div class="in"><h2 class="lbl" id="h-cctv"><i aria-hidden="true"></i><b>Your neighbourhood</b> · deploy drone services into the existing camera network in your neighbourhood.</h2></div></div>
+  <div class="in">
+  <div class="vid"><video src="cctv.mp4" poster="cctv-poster.jpg" muted loop playsinline preload="metadata" aria-label="Animation: TamboraAI watches a neighbourhood camera, spots someone climbing a fence and sends a drone with a spotlight"></video></div>
+  <div class="ctl">
+   <button type="button" class="btn ghost" data-open="d-cctv">The value</button>
+   <button type="button" class="btn ghost pp">Pause</button>
+  </div>
+  <dialog class="pop" id="d-cctv" aria-labelledby="dh-cctv">
+   <div class="pop-h"><h3 id="dh-cctv"><i aria-hidden="true"></i>The value · Your neighbourhood</h3><button type="button" class="x" data-close aria-label="Close">×</button></div>
+   <ul class="val">
+     <li><b>Your cameras, made smarter</b><span>TamboraAI connects to the cameras your neighbourhood already has, so there is nothing to rip out or replace.</span></li>
+     <li><b>Every street watched, all night</b><span>No one has to sit in front of a screen. Every camera is watched at once, every night.</span></li>
+     <li><b>Fewer false alarms</b><span>It checks each alert first: a real person, not a cat, a dog or the wind.</span></li>
+     <li><b>A drone on your street in minutes</b><span>When an alert is real, a drone flies straight there with a spotlight and live view.</span></li>
+     <li><b>Help that knows what’s happening</b><span>Your security company or neighbourhood watch gets the exact spot and a live view before they arrive.</span></li>
+   </ul>
+  </dialog>
+  <form class="su" data-branch="Neighbourhood" data-kind="home" novalidate>
+   <p class="su-t"><b>Bring drone response to your neighbourhood.</b> Join the waiting list and a manager will call you within 24 hours to answer questions.</p>
+   <div class="su-g">
+    <label class="hp" aria-hidden="true">Leave this empty<input name="fax" tabindex="-1" autocomplete="off"></label>
+    <label>Suburb or estate<input name="co" autocomplete="address-level2" placeholder="e.g. Constantia" required></label>
+    <label>Full name<input name="name" autocomplete="name" required></label>
+    <label>Phone number<input name="contact" type="tel" inputmode="tel" autocomplete="tel" placeholder="082 123 4567" required></label>
+    <button class="btn" type="submit">Join the waiting list</button>
+   </div>
+   <p class="su-msg" role="status" aria-live="polite"></p>
+   <p class="su-fine">Deployments start in 2027, subject to SACAA approval. We’ll only use your details to contact you about Tambora. <button type="button" class="lnk" data-privacy>Privacy</button></p>
+  </form>
+  </div>
+ </section>
+
+ <section class="film" id="security" style="--c:#2457A6;--bar:#2457A6" aria-labelledby="h-security">
+  <div class="lbar"><div class="in"><h2 class="lbl" id="h-security"><i aria-hidden="true"></i><b>Security drone</b> · spots a break-in and stays on the suspect until armed response arrives.</h2></div></div>
+  <div class="in">
+  <div class="vid"><video src="security.mp4" poster="security-poster.jpg" muted loop playsinline preload="metadata" aria-label="Animation: a Tambora drone spots a vehicle break-in, tracks the suspect and guides armed response"></video></div>
+  <div class="ctl">
+   <button type="button" class="btn ghost" data-open="d-security">The value</button>
+   <button type="button" class="btn ghost pp">Pause</button>
+  </div>
+  <dialog class="pop" id="d-security" aria-labelledby="dh-security">
+   <div class="pop-h"><h3 id="dh-security"><i aria-hidden="true"></i>The value · Security drone</h3><button type="button" class="x" data-close aria-label="Close">×</button></div>
+   <ul class="val">
+     <li><b>Patrols 24/7 at a fixed baseline rate</b><span>The drone flies your area day and night from its rooftop dock, without paying for extra guards and vehicles on every shift.</span></li>
+     <li><b>Spots crime as it happens</b><span>TamboraAI recognises a break-in the moment it starts, not after someone reports it.</span></li>
+     <li><b>Faster, safer response</b><span>Armed response gets the exact location and a live view, so they arrive knowing what they face.</span></li>
+     <li><b>Never loses the suspect</b><span>The spotlight and camera stay on them until your team is on scene.</span></li>
+     <li><b>Every incident on record</b><span>Footage and a timeline of each call-out, for clients, police and insurers.</span></li>
+   </ul>
+  </dialog>
+  <form class="su" data-branch="Security" novalidate>
+   <p class="su-t"><b>First 200 drones deployed at cost</b>, up to 15 per company, with no large upfront fee. Join the waiting list and a manager will call you within 24 hours to answer questions.</p>
+   <div class="su-g">
+    <label class="hp" aria-hidden="true">Leave this empty<input name="fax" tabindex="-1" autocomplete="off"></label>
+    <label>Company website<input name="co" type="url" inputmode="url" autocomplete="url" placeholder="yourcompany.co.za" required></label>
+    <label>Full name<input name="name" autocomplete="name" required></label>
+    <label>Phone number<input name="contact" type="tel" inputmode="tel" autocomplete="tel" placeholder="082 123 4567" required></label>
+    <button class="btn" type="submit">Join the waiting list</button>
+   </div>
+   <p class="su-msg" role="status" aria-live="polite"></p>
+   <p class="su-fine">Deployments start in 2027, subject to SACAA approval. We’ll only use your details to contact you about Tambora. <button type="button" class="lnk" data-privacy>Privacy</button></p>
+  </form>
+  </div>
+ </section>
+ <section class="film" id="insurance" style="--c:#1D8597;--bar:#1D8597" aria-labelledby="h-insurance">
+  <div class="lbar"><div class="in"><h2 class="lbl" id="h-insurance"><i aria-hidden="true"></i><b>Insurance record</b> · records a collision and sends the insurer a sealed, verified report.</h2></div></div>
+  <div class="in">
+  <div class="vid"><video src="insurance.mp4" poster="insurance-poster.jpg" muted loop playsinline preload="metadata" aria-label="Animation: a Tambora drone records a collision at a crossing and produces a sealed, verified report for the insurer"></video></div>
+  <div class="ctl">
+   <button type="button" class="btn ghost" data-open="d-insurance">The value</button>
+   <button type="button" class="btn ghost pp">Pause</button>
+  </div>
+  <dialog class="pop" id="d-insurance" aria-labelledby="dh-insurance">
+   <div class="pop-h"><h3 id="dh-insurance"><i aria-hidden="true"></i>The value · Insurance record</h3><button type="button" class="x" data-close aria-label="Close">×</button></div>
+   <ul class="val">
+     <li><b>Verified evidence for every claim</b><span>Time, place, vehicles and the full sequence of events, captured from above.</span></li>
+     <li><b>Claims settled faster</b><span>A sealed report reaches you within minutes, not after weeks of statements.</span></li>
+     <li><b>Fault made clear</b><span>Both vehicles’ paths are rebuilt with timestamps, alongside the traffic signal state.</span></li>
+     <li><b>Less fraud and fewer disputes</b><span>The record is sealed, so any change to it shows.</span></li>
+     <li><b>Captured without extra call-outs</b><span>Drones already on patrol record incidents as part of their normal work.</span></li>
+   </ul>
+  </dialog>
+  <form class="su" data-branch="Insurance" novalidate>
+   <p class="su-t"><b>First 300 drones deployed at cost</b>, up to 100 per company, with no large upfront fee. Join the waiting list and a manager will call you within 24 hours to answer questions.</p>
+   <div class="su-g">
+    <label class="hp" aria-hidden="true">Leave this empty<input name="fax" tabindex="-1" autocomplete="off"></label>
+    <label>Company website<input name="co" type="url" inputmode="url" autocomplete="url" placeholder="yourcompany.co.za" required></label>
+    <label>Full name<input name="name" autocomplete="name" required></label>
+    <label>Phone number<input name="contact" type="tel" inputmode="tel" autocomplete="tel" placeholder="082 123 4567" required></label>
+    <button class="btn" type="submit">Join the waiting list</button>
+   </div>
+   <p class="su-msg" role="status" aria-live="polite"></p>
+   <p class="su-fine">Deployments start in 2027, subject to SACAA approval. We’ll only use your details to contact you about Tambora. <button type="button" class="lnk" data-privacy>Privacy</button></p>
+  </form>
+  </div>
+ </section>
+ <section class="film" id="medical" style="--c:#17834F;--bar:#1E9461" aria-labelledby="h-medical">
+  <div class="lbar"><div class="in"><h2 class="lbl" id="h-medical"><i aria-hidden="true"></i><b>Medical drone</b> · spots a highway crash and tells paramedics who is hurt before they leave.</h2></div></div>
+  <div class="in">
+  <div class="vid"><video src="medical.mp4" poster="medical-poster.jpg" muted loop playsinline preload="metadata" aria-label="Animation: a Tambora drone spots a highway crash, reports who is injured and guides ambulances to the scene"></video></div>
+  <div class="ctl">
+   <button type="button" class="btn ghost" data-open="d-medical">The value</button>
+   <button type="button" class="btn ghost pp">Pause</button>
+  </div>
+  <dialog class="pop" id="d-medical" aria-labelledby="dh-medical">
+   <div class="pop-h"><h3 id="dh-medical"><i aria-hidden="true"></i>The value · Medical drone</h3><button type="button" class="x" data-close aria-label="Close">×</button></div>
+   <ul class="val">
+     <li><b>Every crash seen in seconds</b><span>The highway is watched 24/7 at a fixed baseline rate, so no one has to wait for someone to call.</span></li>
+     <li><b>The right response, first time</b><span>TamboraAI reports how many people are hurt, how badly and who is trapped, so the right ambulances, doctor and rescue go out.</span></li>
+     <li><b>Crews arrive prepared</b><span>A live feed and an updating scene report follow the crew on the way.</span></li>
+     <li><b>The critical minutes saved</b><span>In trauma care the first hour matters most, and less of it is lost to waiting and working out the scene.</span></li>
+     <li><b>A record of every incident</b><span>For road operators and insurers, each incident is logged with footage and a timeline.</span></li>
+   </ul>
+  </dialog>
+  <form class="su" data-branch="Medical" novalidate>
+   <p class="su-t"><b>First 200 drones deployed at cost</b>, up to 15 per company, with no large upfront fee. Join the waiting list and a manager will call you within 24 hours to answer questions.</p>
+   <div class="su-g">
+    <label class="hp" aria-hidden="true">Leave this empty<input name="fax" tabindex="-1" autocomplete="off"></label>
+    <label>Company website<input name="co" type="url" inputmode="url" autocomplete="url" placeholder="yourcompany.co.za" required></label>
+    <label>Full name<input name="name" autocomplete="name" required></label>
+    <label>Phone number<input name="contact" type="tel" inputmode="tel" autocomplete="tel" placeholder="082 123 4567" required></label>
+    <button class="btn" type="submit">Join the waiting list</button>
+   </div>
+   <p class="su-msg" role="status" aria-live="polite"></p>
+   <p class="su-fine">Deployments start in 2027, subject to SACAA approval. We’ll only use your details to contact you about Tambora. <button type="button" class="lnk" data-privacy>Privacy</button></p>
+  </form>
+  </div>
+ </section>
+ <dialog class="pop" id="d-privacy" aria-labelledby="dh-privacy" style="--c:#0B1118">
+  <div class="pop-h"><h3 id="dh-privacy">Privacy</h3><button type="button" class="x" data-close aria-label="Close">×</button></div>
+  <div class="priv">
+   <p>When you join the waiting list, Tambora collects your company website (or, for neighbourhoods, your suburb or estate), your full name and your phone number.</p>
+   <p><b>Why:</b> only to contact you about the Tambora waiting list and your enquiry. We don’t sell your details or share them for marketing.</p>
+   <p><b>Where:</b> your details are stored in Google Forms and Google Sheets, which Tambora uses to manage the waiting list.</p>
+   <p><b>How long:</b> until you ask us to remove them, or we no longer need them for your enquiry.</p>
+   <p><b>Your rights:</b> under POPIA you can ask to see, correct or delete your details at any time. Email <a href="mailto:ben@flytambora.com">ben@flytambora.com</a>.</p>
+  </div>
+ </dialog>
+</main>
+<footer>Illustrative animations, not real footage. Locations, people and vehicles are invented. © 2026 Tambora</footer>
+<script>
+{
+ /* films play muted while on screen; Pause toggles; "What it does" opens the steps pop-up */
+ document.querySelectorAll('.film').forEach(s=>{
+  const v=s.querySelector('video'), b=s.querySelector('.pp');
+  new IntersectionObserver(([e])=>{if(e.isIntersecting&&!s.dataset.paused){const p=v.play();p&&p.catch&&p.catch(()=>{})}else v.pause()},{threshold:.45}).observe(s.querySelector('.vid'));
+  b.addEventListener('click',()=>{if(v.paused){delete s.dataset.paused;const p=v.play();p&&p.catch&&p.catch(()=>{});b.textContent='Pause'}else{s.dataset.paused='1';v.pause();b.textContent='Play'}});
+  const d=s.querySelector('dialog');
+  s.querySelector('[data-open]').addEventListener('click',()=>{try{d.showModal()}catch(_){d.setAttribute('open','')}});
+  d.querySelector('[data-close]').addEventListener('click',()=>d.close());
+  d.addEventListener('click',e=>{if(e.target===d)d.close()});
+ });
+ const pv=document.getElementById('d-privacy');
+ document.querySelectorAll('[data-privacy]').forEach(b=>b.addEventListener('click',()=>{try{pv.showModal()}catch(_){pv.setAttribute('open','')}}));
+ pv.querySelector('[data-close]').addEventListener('click',()=>pv.close()); pv.addEventListener('click',e=>{if(e.target===pv)pv.close()});
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('.film').forEach(s=>{s.dataset.paused='1';s.querySelector('.pp').textContent='Play'});
+}
+</script>
+<script>
+{
+ /* "Get a call from a manager": same Google Form as the waiting lists on the other Tambora sites, tagged with the film it came from */
+ const FORM={url:'https://docs.google.com/forms/d/e/1FAIpQLSfGTMjWBgH00ODxvH-HgdR74VYgmiWLRo-GZQ42s31EsC1LUw/formResponse',co:'entry.52562430',name:'entry.1878240179',contact:'entry.628365308'};
+ document.querySelectorAll('form.su').forEach(f=>{
+  const q=n=>f.querySelector('[name='+n+']'), msg=f.querySelector('.su-msg'), b=f.querySelector('button[type=submit]');
+  const say=(t,e)=>{msg.textContent=t;msg.className='su-msg'+(e?' err':'')};
+  f.addEventListener('submit',e=>{
+   e.preventDefault(); f.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));
+   if(q('fax').value||performance.now()<3000){f.classList.add('done');return say('Thank you. You’re on the waiting list.')}
+   const co=q('co').value.trim(), name=q('name').value.trim(), contact=q('contact').value.trim();
+   if(f.dataset.kind==='home'){if(co.length<2){q('co').classList.add('bad');q('co').focus();return say('Please enter your suburb or estate.',1)}}
+   else if(!/^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}(\/\S*)?$/i.test(co)){q('co').classList.add('bad');q('co').focus();return say('Please enter your company website, for example yourcompany.co.za.',1)}
+   if(!name){q('name').classList.add('bad');q('name').focus();return say('Please enter your full name.',1)}
+   const digits=contact.replace(/[^0-9+]/g,'');
+   if(!/^(\+?27|0)[1-8][0-9]{8}$/.test(digits)&&!/^\+[1-9][0-9]{7,14}$/.test(digits)){q('contact').classList.add('bad');q('contact').focus();return say('Please enter a valid phone number.',1)}
+   b.disabled=true; say('Sending…');
+   const d=new FormData(); d.append(FORM.co,'See · '+f.dataset.branch+': '+co); d.append(FORM.name,name); d.append(FORM.contact,contact);
+   fetch(FORM.url,{method:'POST',mode:'no-cors',body:d})
+    .then(()=>{f.classList.add('done');say('Thank you, '+name.split(' ')[0]+'. You’re on the waiting list, and a manager will call you within 24 hours to answer questions.')})
+    .catch(()=>{b.disabled=false;say('That didn’t go through. Check your connection and try again.',1)});
+  });
+ });
+}
+</script>
+</body>
+</html>

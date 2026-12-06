@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /_saved/
 
 Sitemap: https://flytambora.com/sitemap.xml

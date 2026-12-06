@@ -18,7 +18,6 @@
 <meta name="twitter:description" content="Drones for essential services.">
 <meta name="twitter:image" content="https://flytambora.com/og-tambora.jpg">
 <meta name="theme-color" content="#F2EFE9">
-<link rel="preload" as="image" href="img/intro/0.jpg?v=9a4d9fd9" fetchpriority="high">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
@@ -543,107 +542,13 @@ html{scroll-padding-top:24px}
 "sameAs":["https://medical.flytambora.com/","https://fire.flytambora.com/","https://sagwic.com/"]}
 </script>
 <link rel="canonical" href="https://flytambora.com/">
-<style id="ti-css">
-/* Tambora swipe intro + section pager (namespaced ti-) */
-html.ti-lock,html.ti-lock body{overflow:hidden;height:100%}
-html.ti-lock,html.ti-lock body,#ti{background-color:var(--edge,#101116)}
-#ti{--ink:#fff;--ease:cubic-bezier(.34,1.45,.5,1);--blue:#2457A6;--green:#1E9461;--yellow:#F2B705;--purple:#7C5CFF;--g:#101116;
- position:fixed;inset:0;z-index:1000;color:var(--ink);font-family:Inter,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;
- touch-action:none;user-select:none;-webkit-user-select:none;transition:transform 1s cubic-bezier(.7,0,.2,1),color .45s}
-#ti.ti-dark{--ink:#0B1118}
-#ti.ti-gone{transform:translateY(-100%)}
-:where(#ti *){box-sizing:border-box;margin:0;padding:0}
-.ti-bg{position:absolute;inset:0;clip-path:circle(0% at var(--cx,80%) var(--cy,20%));transition:clip-path 1s cubic-bezier(.6,0,.2,1)}
-.ti-bg.on{clip-path:circle(160% at var(--cx,80%) var(--cy,20%))}
-.ti-bg:first-child{clip-path:none}
-.ti-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 85% 50%,rgba(255,255,255,.14),transparent 70%)}
-
-/* blurred place photo behind each intro stop */
-.ti-bg{isolation:isolate}
-/* colour, blur and tint are baked into the photos; only the visible stop zooms, and nothing moves during the hand-over to the site */
-.ti-bg>.ti-ph{position:absolute;inset:-30px;background:center/cover no-repeat;transform:translateZ(0)}
-.ti-bg.cur>.ti-ph{animation:tiZoom 24s ease-in-out infinite alternate;will-change:transform}
-#ti.ti-ending .ti-ph{animation-play-state:paused}
-.ti-bg:nth-child(1){--tc:#101116}.ti-bg:nth-child(2){--tc:#2457A6}.ti-bg:nth-child(3){--tc:#1E9461}
-.ti-bg:nth-child(4){--tc:#F2B705}.ti-bg:nth-child(5){--tc:#7C5CFF}.ti-bg:nth-child(6){--tc:#0A1730}
-.ti-bg::after{z-index:1}
-.ti-bg::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(5,8,14,.62),rgba(5,8,14,.15) 60%,rgba(5,8,14,.05))}
-.ti-bg:nth-child(1)::before,.ti-bg:nth-child(6)::before{background:linear-gradient(90deg,rgba(0,0,0,.4),rgba(0,0,0,.05) 65%)}
-@media (max-width:700px){.ti-bg:nth-child(1)>.ti-ph,.ti-bg:nth-child(6)>.ti-ph{background-size:auto 135%;background-position:30% 0}}
-@keyframes tiZoom{from{transform:scale(1)}to{transform:scale(1.08)}}
-@media (prefers-reduced-motion:reduce){.ti-bg>.ti-ph{animation:none}}
-.ti-stage{position:relative;height:100%;display:grid;grid-template-columns:minmax(0,1fr) clamp(130px,34vw,440px);padding:0 max(5vw,20px)}
-.ti-copy{position:relative;align-self:center;height:60vh}
-.ti-slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:18px;opacity:0;transform:translateY(28px);transition:opacity .5s,transform .7s cubic-bezier(.2,.7,.2,1);pointer-events:none}
-.ti-slide.on{opacity:1;transform:none;transition-delay:.55s}
-.ti-slide.up{transform:translateY(-28px)}
-.ti-lbl{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;opacity:.85}
-.ti-lbl i{width:10px;height:10px;border-radius:50%;background:var(--ink)}
-.ti-slide h1,.ti-slide h2{font-size:clamp(32px,5.6vw,72px);font-weight:300;line-height:1.04;letter-spacing:-.035em;max-width:13em;text-wrap:balance;color:inherit}
-.ti-slide b{font-weight:600}
-.ti-t{display:flex;flex-direction:column;gap:9px;width:clamp(46px,5vw,64px)}
-.ti-t svg{width:100%;height:auto;fill:var(--ink);transition:fill .45s}
-.ti-bars{display:flex;gap:3px}.ti-bars i{flex:1;height:5px;border-radius:1px;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
-.ti-track{position:relative}
-.ti-line{position:absolute;left:50%;top:22%;bottom:16%;width:2px;margin-left:-1px;background:var(--ink);opacity:.28}
-.ti-fill{position:absolute;left:50%;top:22%;width:2px;margin-left:-1px;background:var(--ink);height:0;transition:height 1s var(--ease),background .45s}
-.ti-node{position:absolute;left:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--sbg,#101116);border:2px solid var(--ink);opacity:.6;transition:background .4s,opacity .4s,border-color .45s}
-.ti-node.past{background:var(--ink);opacity:1}
-.ti-node.ping::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--ink);animation:tiPing .8s ease-out forwards}
-@keyframes tiPing{to{transform:scale(4);opacity:0}}
-.ti-drone{position:absolute;left:50%;top:22%;width:clamp(110px,24vw,300px);transform:translate(-50%,-62%);transition:top 1s var(--ease)}
-.ti-tilt{transition:transform .5s ease;transform-origin:50% 40%}
-.ti-moving .ti-tilt{transform:rotate(8deg)}
-.ti-drone svg{width:100%;height:auto;overflow:visible;animation:tiBob 3s ease-in-out infinite}
-@keyframes tiBob{50%{transform:translateY(-6px)}}
-.ti-drone .ln{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:stroke .45s}
-.ti-drone .bd{fill:var(--sbg,#101116);transition:fill .45s,stroke .45s}
-.ti-drone .fl{fill:var(--ink);transition:fill .45s}
+<style id="hero-h1-css">
+/* propeller spin, used by the R&D roadmap drones (kept from the old intro) */
 .ti-blade{transform-box:fill-box;transform-origin:center;animation:tiSpin .14s linear infinite alternate}
 @keyframes tiSpin{to{transform:scaleX(.25)}}
-.ti-d{opacity:0;transform:scale(.82) translateY(6px);filter:blur(6px);transform-box:fill-box;transform-origin:50% 60%;transition:opacity .35s,transform .55s var(--ease),filter .35s}
-.ti-d.on{opacity:1;transform:none;filter:none}
 .ti-bladev{transform-box:fill-box;transform-origin:center;animation:tiSpinV .12s linear infinite alternate}
 @keyframes tiSpinV{to{transform:scaleY(.25)}}
-.ti-strobe{fill:#FF4D4D;animation:tiBlink 1.1s steps(2,end) infinite}
-@keyframes tiBlink{50%{opacity:.15}}
-.ti-sweep{transform-box:fill-box;transform-origin:50% 0;animation:tiSweep 3.2s ease-in-out infinite}
-@keyframes tiSweep{0%,100%{transform:skewX(-14deg)}50%{transform:skewX(14deg)}}
-.ti-ecg{stroke-dasharray:40;animation:tiEcg 1.6s linear infinite}
-@keyframes tiEcg{from{stroke-dashoffset:80}to{stroke-dashoffset:0}}
-.ti-heat{animation:tiHeat 1.8s ease-in-out infinite}
-@keyframes tiHeat{50%{transform:translateY(-4px);opacity:.35}}
-.ti-look{animation:tiLook 4s ease-in-out infinite}
-@keyframes tiLook{0%,40%{transform:translate(0,0)}50%,70%{transform:translate(-3px,1px)}80%,100%{transform:translate(1px,-1px)}}
-.ti-ring{transform-box:fill-box;transform-origin:center;animation:tiRing 2.4s ease-out infinite}
-@keyframes tiRing{from{transform:scale(1);opacity:.9}to{transform:scale(3.4);opacity:0}}
-.ti-wire{stroke-dasharray:5 4;animation:tiWire 1.2s linear infinite}
-@keyframes tiWire{to{stroke-dashoffset:-18}}
-.ti-nodes circle{animation:tiNode 2s ease-in-out infinite}
-.ti-nodes circle:nth-child(2n){animation-delay:-1s}
-@keyframes tiNode{50%{opacity:.35}}
-.ti-slide.on{pointer-events:auto}
-.ti-go{align-self:flex-start;white-space:nowrap;display:inline-flex;align-items:center;gap:10px;min-height:48px;margin-top:8px;padding:0 22px;border-radius:999px;border:0;background:var(--ink);color:var(--sbg,#101116);font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s,background .45s,color .45s}
-.ti-go:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.25)}
-.ti-hint{position:absolute;left:max(5vw,20px);bottom:max(5vh,24px);display:flex;align-items:center;gap:12px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--ink);background:rgba(255,255,255,.08);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer;backdrop-filter:blur(6px);transition:color .45s,border-color .45s}
-.ti-hint:hover{background:rgba(255,255,255,.16)}
-.ti-hint span{display:inline-block;animation:tiNudge 1.4s ease-in-out infinite}
-@keyframes tiNudge{50%{transform:translateY(var(--n,-5px))}}
-.ti-desk .ti-hint span{--n:5px}
-.ti-skip{position:absolute;z-index:3;right:max(5vw,20px);top:24px;color:var(--ink);opacity:.8;font:500 14px Inter,sans-serif;background:none;border:0;cursor:pointer;padding:12px 4px;min-height:44px}
-.ti-skip:hover{opacity:1}
-.ti-logo{position:absolute;z-index:3;left:max(5vw,20px);top:24px;display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.02em;min-height:44px}
-.ti-stripe{display:flex;gap:3px}.ti-stripe i{width:14px;height:4px;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.55)}
-#ti :focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
-
-@media(max-width:600px){
- .ti-stage{grid-template-columns:minmax(0,1fr) 34vw}
- .ti-copy{height:56vh}
-}
-@media(prefers-reduced-motion:reduce){
- .ti-bg,.ti-drone,.ti-fill,#ti{transition-duration:.01s}
- #ti svg *,.ti-drone svg,.ti-hint span{animation:none!important}
-}
+@media(prefers-reduced-motion:reduce){.ti-blade,.ti-bladev{animation:none}}
 /* hero: one line, same voice as the intro */
 .tz .tz-title h1.ti-h1{font-weight:300!important;font-size:clamp(42px,6vw,84px)!important;line-height:1!important;letter-spacing:-.04em!important;max-width:12em;text-wrap:balance}
 .tz .tz-title h1.ti-h1 b{font-weight:600}
@@ -745,124 +650,6 @@ html.jm-on,html.jm-on body{overflow:hidden}
 </style>
 </head>
 <body>
-<div id="ti" aria-roledescription="intro">
- <div class="ti-bg" style="background:var(--g)"><i class="ti-ph" style="background-image:url(img/intro/0.jpg?v=9a4d9fd9)"></i></div>
- <div class="ti-bg" style="background:var(--blue)"><i class="ti-ph" style="background-image:url(img/intro/1.jpg?v=70f70788)"></i></div>
- <div class="ti-bg" style="background:var(--green)"><i class="ti-ph" style="background-image:url(img/intro/2.jpg?v=330f932e)"></i></div>
- <div class="ti-bg" style="background:var(--yellow)"><i class="ti-ph" style="background-image:url(img/intro/3.jpg?v=42be704a)"></i></div>
- <div class="ti-bg" style="background:var(--purple)"><i class="ti-ph" style="background-image:url(img/intro/4.jpg?v=bc607e93)"></i></div>
- <div class="ti-bg ti-ai" style="background:radial-gradient(60% 55% at 78% 50%,#1C4C9C 0%,#0A1730 55%,#050B17 100%)"><i class="ti-ph" style="background-image:url(img/intro/5.jpg?v=b72f54c2)"></i></div>
-
- <div class="ti-logo">TAMBORA <span class="ti-stripe" aria-hidden="true"><i style="background:var(--blue)"></i><i style="background:var(--green)"></i><i style="background:var(--yellow)"></i><i style="background:var(--purple)"></i></span></div>
- <button class="ti-skip" id="ti-skip" type="button">Skip to flytambora.com</button>
-
- <div class="ti-stage">
-  <div class="ti-copy" aria-live="polite">
-   <div class="ti-slide on">
-    <span class="ti-t" aria-label="Tambora"><svg viewBox="22 34 156 142" aria-hidden="true"><path d="M22 34H93V176H67V62H22Z M107 34H178V62H133V176H107Z"/></svg><span class="ti-bars" aria-hidden="true"><i style="background:var(--blue)"></i><i style="background:var(--green)"></i><i style="background:var(--yellow)"></i><i style="background:var(--purple)"></i></span></span>
-    <h1>Adding autonomy <b>to essential services.</b></h1>
-   </div>
-   <div class="ti-slide"><div class="ti-lbl"><i></i>Security · 2027</div><h2>Alarms answered, crime caught <b>as it happens.</b></h2><a class="ti-go" href="https://security.flytambora.com">Visit Tambora Security</a></div>
-   <div class="ti-slide"><div class="ti-lbl"><i></i>Medical · 2027</div><h2>Emergencies spotted, <b>help alerted in seconds.</b></h2><a class="ti-go" href="https://medical.flytambora.com">Visit Tambora Medical</a></div>
-   <div class="ti-slide"><div class="ti-lbl"><i></i>Firefighting · 2028</div><h2>Smoke spotted early, <b>firefighters alerted.</b></h2><a class="ti-go" href="https://fire.flytambora.com">Visit Tambora Fire</a></div>
-   <div class="ti-slide"><div class="ti-lbl"><i></i>Sagwic · join the team</div><h2>Always looking for <b>people who build.</b></h2><a class="ti-go" href="https://sagwic.com">Visit Sagwic</a></div>
-   <div class="ti-slide"><div class="ti-lbl"><i></i>TamboraAI · the software</div><h2>One brain behind <b>every camera.</b></h2><button class="ti-go" type="button" id="ti-enter">Explore the software</button></div>
-  </div>
-
-  <div class="ti-track" id="ti-track" aria-hidden="true">
-   <div class="ti-line"></div><div class="ti-fill" id="ti-fill"></div>
-   <div class="ti-drone" id="ti-drone"><div class="ti-tilt">
-    <svg viewBox="0 0 220 140">
-     <defs>
-      <linearGradient id="tiGlow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-      <linearGradient id="tiScan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-      <radialGradient id="tiCore"><stop offset="0" stop-color="#9CC4FF" stop-opacity=".9"/><stop offset="1" stop-color="#9CC4FF" stop-opacity="0"/></radialGradient>
-     </defs>
-
-     <!-- 0 · Tambora: the clean base quad -->
-     <g class="ti-d on" data-k="0">
-      <path class="ln" d="M44 42 84 56M176 42 136 56M92 70l-6 20M128 70l6 20M76 90h22M122 90h22"/>
-      <rect class="ln bd" x="80" y="47" width="60" height="24" rx="12"/>
-      <rect class="ln" x="36" y="30" width="8" height="12" rx="2"/><rect class="ln" x="176" y="30" width="8" height="12" rx="2"/>
-      <ellipse class="ti-blade fl" cx="40" cy="28" rx="32" ry="3.5"/><ellipse class="ti-blade fl" cx="180" cy="28" rx="32" ry="3.5" style="animation-delay:-.07s"/>
-     </g>
-
-     <!-- 1 · Security: low, angular sentinel with strobe, gimbal camera and a sweeping scan -->
-     <g class="ti-d" data-k="1">
-      <polygon class="ti-sweep" points="104,96 116,96 160,138 60,138" fill="url(#tiScan)"/>
-      <path class="ln" d="M40 44 86 54M180 44 134 54M90 70l-5 13M130 70l5 13M78 83h16M126 83h16"/>
-      <path class="ln bd" d="M76 54 92 46H128L144 54 136 70H84Z"/>
-      <path class="ln" d="M92 58H128" stroke-width="2" opacity=".6"/>
-      <rect class="ln" x="104" y="39" width="12" height="7" rx="2"/><circle class="ti-strobe" cx="110" cy="42.5" r="2.6"/>
-      <path class="ln" d="M110 70v6"/><circle class="ln bd" cx="110" cy="86" r="10"/><circle class="fl" cx="110" cy="86" r="4"/><circle cx="112" cy="84" r="1.4" fill="var(--sbg)"/>
-      <rect class="ln" x="36" y="32" width="8" height="12" rx="2"/><rect class="ln" x="176" y="32" width="8" height="12" rx="2"/>
-      <ellipse class="ti-blade fl" cx="40" cy="30" rx="30" ry="3"/><ellipse class="ti-blade fl" cx="180" cy="30" rx="30" ry="3" style="animation-delay:-.07s"/>
-     </g>
-
-     <!-- 2 · Medical: heavy-lift hexa with stacked rotors and a responder pod -->
-     <g class="ti-d" data-k="2">
-      <path class="ln" d="M68 38 90 52M152 38 130 52" opacity=".55"/>
-      <rect class="ln" x="64" y="26" width="7" height="10" rx="2" opacity=".55"/><rect class="ln" x="149" y="26" width="7" height="10" rx="2" opacity=".55"/>
-      <ellipse class="ti-blade fl" cx="67.5" cy="24" rx="22" ry="2.6" opacity=".55"/><ellipse class="ti-blade fl" cx="152.5" cy="24" rx="22" ry="2.6" opacity=".55" style="animation-delay:-.05s"/>
-      <path class="ln" d="M28 46 82 56M192 46 138 56M88 70l-9 28M132 70l9 28M70 98h20M130 98h20"/>
-      <rect class="ln bd" x="80" y="46" width="60" height="25" rx="10"/>
-      <path class="ln" d="M110 52v13M103.5 58.5h13" stroke-width="3.4"/>
-      <rect class="ln" x="23" y="30" width="9" height="16" rx="2"/><rect class="ln" x="188" y="30" width="9" height="16" rx="2"/>
-      <ellipse class="ti-blade fl" cx="27.5" cy="28" rx="27" ry="3.2"/><ellipse class="ti-blade fl" cx="27.5" cy="34" rx="22" ry="2.4" style="animation-delay:-.04s"/>
-      <ellipse class="ti-blade fl" cx="192.5" cy="28" rx="27" ry="3.2" style="animation-delay:-.07s"/><ellipse class="ti-blade fl" cx="192.5" cy="34" rx="22" ry="2.4" style="animation-delay:-.1s"/>
-      <path class="ln" d="M110 71v11" stroke-dasharray="3 3"/>
-      <rect class="ln bd" x="92" y="82" width="36" height="24" rx="7"/>
-      <path class="ln ti-ecg" d="M96 95h7l3-7 4 13 3-9 2 3h9" stroke-width="2.4"/>
-     </g>
-
-     <!-- 3 · Fire: long-range VTOL with wing, pusher prop and thermal turret -->
-     <g class="ti-d" data-k="3">
-      <polygon points="62,84 74,84 98,136 38,136" fill="url(#tiGlow)" opacity=".75"/>
-      <path class="ln ti-heat" d="M52 112q4-5 8 0t8 0M60 124q4-5 8 0t8 0M44 124q4-5 8 0" stroke-width="2.2"/>
-      <path class="ln" d="M56 38H164M70 38v-6M150 38v-6M98 48l-4-10M122 49l4-11"/>
-      <path class="ln bd" d="M42 60C42 52 56 48 78 48L160 52C170 53 177 56 180 60C177 64 170 67 160 68L78 72C56 72 42 68 42 60Z"/>
-      <path class="ln" d="M158 52 170 30H181L175 56"/>
-      <path class="ln" d="M58 56q6-4 16-4" stroke-width="2" opacity=".6"/>
-      <path class="ln" d="M180 60h6"/><ellipse class="ti-bladev fl" cx="189" cy="60" rx="2.6" ry="15"/>
-      <path class="ln" d="M68 72v4"/><circle class="ln bd" cx="68" cy="80" r="7"/><circle class="fl" cx="68" cy="80" r="2.8"/>
-      <rect class="ln" x="66" y="26" width="8" height="7" rx="2"/><rect class="ln" x="146" y="26" width="8" height="7" rx="2"/>
-      <ellipse class="ti-blade fl" cx="70" cy="24" rx="24" ry="2.8"/><ellipse class="ti-blade fl" cx="150" cy="24" rx="24" ry="2.8" style="animation-delay:-.07s"/>
-     </g>
-
-
-     <!-- 4 · Sagwic: the lab's scrappy prototype, glasses and all -->
-     <g class="ti-d" data-k="4">
-      <path class="ln" d="M60 46 88 58M162 44 132 58"/>
-      <path class="ln" d="M96 78c-8 9 4 13 0 21" stroke-width="2" opacity=".7"/>
-      <path class="ln" d="M99 77l-4 11M121 77l4 11M91 88h8M121 88h8"/>
-      <rect class="ln bd" x="84" y="46" width="52" height="32" rx="16"/>
-      <circle class="ln" cx="100" cy="62" r="8" stroke-width="2.6"/><circle class="ln" cx="120" cy="62" r="8" stroke-width="2.6"/><path class="ln" d="M108 60q2-3 4 0" stroke-width="2.6"/>
-      <g class="ti-look"><circle class="fl" cx="101.5" cy="60" r="2.6"/><circle class="fl" cx="121.5" cy="60" r="2.6"/></g>
-      <path class="ln" d="M124 46l7-15"/><circle class="ti-strobe" cx="132" cy="29" r="3"/>
-      <rect class="ln" x="52" y="34" width="8" height="12" rx="2"/><rect class="ln" x="162" y="30" width="9" height="14" rx="2"/>
-      <ellipse class="ti-blade fl" cx="56" cy="32" rx="22" ry="3"/><ellipse class="ti-blade fl" cx="166.5" cy="28" rx="30" ry="3.4" style="animation-delay:-.06s"/>
-      <text x="140" y="92" font-size="9" font-family="ui-monospace,Menlo,monospace" class="fl">v0.3</text>
-     </g>
-
-     <!-- 5 · TamboraAI: the drone as a wireframe, with the network it thinks with -->
-     <g class="ti-d" data-k="5">
-      <circle cx="110" cy="59" r="30" fill="url(#tiCore)"/>
-      <circle class="ti-ring ln" cx="110" cy="59" r="14" stroke-width="1.6"/><circle class="ti-ring ln" cx="110" cy="59" r="14" stroke-width="1.6" style="animation-delay:-1.2s"/>
-      <g class="ln" stroke-width="1.4" opacity=".55"><path d="M110 59 40 104M110 59 180 104M110 59 110 124M110 59 70 128M110 59 150 128M40 104 70 128 110 124 150 128 180 104"/></g>
-      <g class="ln ti-wire"><path d="M44 42 84 56M176 42 136 56M92 70l-6 20M128 70l6 20M76 90h22M122 90h22"/><rect x="80" y="47" width="60" height="24" rx="12"/><rect x="36" y="30" width="8" height="12" rx="2"/><rect x="176" y="30" width="8" height="12" rx="2"/></g>
-      <ellipse class="ti-blade fl" cx="40" cy="28" rx="32" ry="3.5" opacity=".7"/><ellipse class="ti-blade fl" cx="180" cy="28" rx="32" ry="3.5" opacity=".7" style="animation-delay:-.07s"/>
-      <g class="ti-nodes"><circle class="fl" cx="110" cy="59" r="4"/><circle class="fl" cx="40" cy="104" r="3"/><circle class="fl" cx="180" cy="104" r="3"/><circle class="fl" cx="110" cy="124" r="3"/><circle class="fl" cx="70" cy="128" r="2.6"/><circle class="fl" cx="150" cy="128" r="2.6"/></g>
-      <!-- what feeds it: a fixed camera and a patrol vehicle -->
-      <path class="ln" d="M26 112h14l4-4H30zM33 112v8" stroke-width="2"/>
-      <path class="ln" d="M168 112h22l-3-6h-14zM172 112v0M171 115a2 2 0 1 0 0 .1M187 115a2 2 0 1 0 0 .1" stroke-width="2"/>
-     </g>
-    </svg>
-   </div></div>
-  </div>
- </div>
-
- <button class="ti-hint" id="ti-next" type="button"><em style="font-style:normal" id="ti-hintText">Swipe up</em></button>
-</div>
 <div class="site-dim" id="site">
 
 <!-- reusable T-mark -->
@@ -880,7 +667,7 @@ html.jm-on,html.jm-on body{overflow:hidden}
   <header>
 
    <div class="hd-r" style="margin-left:auto">
-    <nav><a href="#sees">What it sees</a><a href="#platform">The platform</a><a href="#robotics">R&amp;D roadmap</a><a href="#" data-ti-open="1">Our branches</a><a href="#demo">Demo day</a></nav>
+    <nav><a href="#sees">What it sees</a><a href="#platform">The platform</a><a href="#robotics">R&amp;D roadmap</a><a href="#pillars">Our branches</a><a href="#demo">Demo day</a></nav>
    </div>
   </header>
  </div>
@@ -974,7 +761,6 @@ html.jm-on,html.jm-on body{overflow:hidden}
    <div class="br-row rv">
     <p>Each service has its own home.</p>
     <div class="br-b">
-     <button class="br-btn pri" type="button" data-ti-open="0">Replay the intro</button>
      <a class="br-btn" style="--c:var(--s1)" href="https://security.flytambora.com"><i></i>Tambora Security</a>
      <a class="br-btn" style="--c:var(--s2)" href="https://medical.flytambora.com"><i></i>Tambora Medical</a>
      <a class="br-btn" style="--c:var(--s3)" href="https://fire.flytambora.com"><i></i>Tambora Fire</a>
@@ -1121,7 +907,7 @@ html.jm-on,html.jm-on body{overflow:hidden}
     <p>A robotics company that believes in software. TamboraAI helps cameras spot emergencies and send help.</p>
    </div>
    <div class="ft-cols">
-    <div class="ft-col"><h4>Tambora</h4><a href="#why">Who we are</a><a href="#platform">The platform</a><a href="#robotics">R&amp;D roadmap</a><a href="#" data-ti-open="1">Our branches</a><a href="#demo">Demo day · Oct 2027</a></div>
+    <div class="ft-col"><h4>Tambora</h4><a href="#why">Who we are</a><a href="#platform">The platform</a><a href="#robotics">R&amp;D roadmap</a><a href="#pillars">Our branches</a><a href="#demo">Demo day · Oct 2027</a></div>
     <div class="ft-col"><h4>Get in touch</h4><a href="#join">Keep me posted</a><a href="mailto:hello@flytambora.com">hello@flytambora.com</a><a href="privacy.html">Privacy</a></div>
    </div>
   </div>
@@ -1190,106 +976,5 @@ if(v&&tabs.length){
  addEventListener('scroll',tbUpdate,{passive:true}); addEventListener('resize',tbUpdate); tbUpdate();
 }
 </script>
-<script id="ti-js">
-{
- const N=6, ti=document.getElementById('ti'), root=document.documentElement;
- const track=document.getElementById('ti-track'), drone=document.getElementById('ti-drone'), fill=document.getElementById('ti-fill');
- const bgs=[...ti.querySelectorAll('.ti-bg')], slides=[...ti.querySelectorAll('.ti-slide')], designs=[...drone.querySelectorAll('.ti-d')];
- const hint=document.getElementById('ti-hintText');
- /* slide colours: Tambora, Security, Medical, Fire, Sagwic, TamboraAI */
- const COL=['#101116','#2457A6','#1E9461','#B97F00','#7C5CFF','#0A1730'], DARK=[];
- /* edge colour taken from each stop's photo: fills the browser bars, notch and overscroll so nothing shows off-white */
- const EDGE=["#170D09", "#0D1419", "#051217", "#46403C", "#2B2522","#060B11"];
- const tc=document.querySelector('meta[name=theme-color]'), TC0=tc?tc.content:'';
- function edge(on){if(on){root.style.setProperty('--edge',EDGE[cur]);if(tc)tc.content=EDGE[cur]}else{root.style.removeProperty('--edge');if(tc)tc.content=TC0;window.tbUpdate&&tbUpdate()}}
- const touch=matchMedia('(pointer:coarse)').matches; if(!touch)ti.classList.add('ti-desk');
- const pos=i=>22+i*62/(N-1);
- const nodes=[];
- for(let i=0;i<N;i++){const n=document.createElement('div');n.className='ti-node';n.style.top=pos(i)+'%';track.insertBefore(n,drone);nodes.push(n)}
- let cur=0, busy=false;
- root.classList.add('ti-lock');edge(true);bgs[0]&&bgs[0].classList.add('cur');
 
- function ink(){ti.classList.toggle('ti-dark',DARK.includes(cur));ti.style.setProperty('--sbg',COL[cur]);bgs.forEach((b,i)=>b.classList.toggle('cur',i===cur));edge(true)}
- function design(){designs.forEach(d=>d.classList.toggle('on',+d.dataset.k===cur))}
- function render(){
-  drone.style.top=pos(cur)+'%';
-  fill.style.height=(pos(cur)-22)+'%';
-  nodes.forEach((n,i)=>n.classList.toggle('past',i<=cur));
-  slides.forEach((s,i)=>{s.classList.toggle('on',i===cur);s.classList.toggle('up',i<cur)});
-  hint.textContent=cur===N-1?(touch?'Swipe up to enter':'Scroll to enter'):(touch?'Swipe up':'Scroll down');
- }
- function go(d){
-  if(busy)return;
-  if(cur===N-1&&d>0){finish();return}
-  const n=cur+d; if(n<0||n>=N)return;
-  busy=true; const prev=cur; cur=n;
-  track.classList.add('ti-moving');
-  render();
-  /* the drone travels as itself, then rebuilds into the next application on arrival */
-  setTimeout(design,560);
-  setTimeout(()=>{
-   track.classList.remove('ti-moving');
-   nodes[cur].classList.remove('ping');void nodes[cur].offsetWidth;nodes[cur].classList.add('ping');
-   const r=drone.getBoundingClientRect();
-   const b=d>0?bgs[cur]:bgs[prev];
-   b.style.setProperty('--cx',(r.left+r.width/2)+'px');b.style.setProperty('--cy',(r.top+r.height*.45)+'px');
-   requestAnimationFrame(()=>{b.classList.toggle('on',d>0);ink()});
-  },700);
-  setTimeout(()=>busy=false,1500);
- }
- /* hand over to the site: the whole hero opens out of the drone, like every other stop */
- const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
- let ending=false;
- function finish(){
-  if(ending)return; ending=true;
-  const site=document.getElementById('site');
-  root.style.scrollBehavior='auto';scrollTo(0,0);root.style.scrollBehavior='';
-  ti.classList.add('ti-ending');
-  const done=()=>{ti.classList.add('ti-gone');ti.style.visibility='hidden';ti.classList.remove('ti-ending');root.classList.remove('ti-lock');edge(false);ending=false};
-  if(reduce||!site){done();return}
-  const r=drone.getBoundingClientRect(), x=r.left+r.width/2, y=r.top+r.height*.45;
-  const R=Math.ceil(Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y)))+4;
-  Object.assign(site.style,{position:'relative',zIndex:'1001',height:innerHeight+'px',overflow:'hidden',willChange:'clip-path',clipPath:`circle(0px at ${x}px ${y}px)`});
-  void site.offsetWidth;
-  site.style.transition='clip-path 1s cubic-bezier(.6,0,.2,1)';
-  site.style.clipPath=`circle(${R}px at ${x}px ${y}px)`;
-  setTimeout(()=>{Object.assign(site.style,{transition:'',clipPath:'',zIndex:'',position:'',height:'',overflow:'',willChange:''});done()},1020);
- }
- /* reopen the intro (the site's way back to the branches), optionally at a given stop */
- function open(at){
-  at=at||0; cur=at;
-  bgs.forEach((b,i)=>{b.style.removeProperty('--cx');b.style.removeProperty('--cy');b.classList.toggle('on',i>0&&i<=at)});
-  ink();design();render();
-  ti.style.visibility='';root.classList.add('ti-lock');
-  requestAnimationFrame(()=>ti.classList.remove('ti-gone'));
- }
- document.getElementById('ti-next').addEventListener('click',()=>go(1));
- document.getElementById('ti-skip').addEventListener('click',finish);
- document.getElementById('ti-enter').addEventListener('click',finish);
- document.querySelectorAll('[data-ti-open]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open(+a.dataset.tiOpen||0)}));
-
- let acc=0,wl=0;
- ti.addEventListener('wheel',e=>{
-  e.preventDefault();
-  const now=Date.now(); if(now<wl)return;
-  acc+=e.deltaY+e.deltaX;
-  if(Math.abs(acc)>30){go(acc>0?1:-1);acc=0;wl=now+1300}
- },{passive:false});
- let x0=0,y0=0,down=false;
- ti.addEventListener('pointerdown',e=>{if(e.target.closest('button,a'))return;down=true;x0=e.clientX;y0=e.clientY});
- ti.addEventListener('pointerup',e=>{
-  if(!down)return;down=false;
-  const dx=x0-e.clientX,dy=y0-e.clientY,ax=Math.abs(dx),ay=Math.abs(dy);
-  if(Math.max(ax,ay)<35)return;
-  go(ay>=ax?(dy>0?1:-1):(dx>0?1:-1));
- });
- ti.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
- addEventListener('keydown',e=>{
-  if(!root.classList.contains('ti-lock'))return;
-  if(['ArrowDown','ArrowRight','PageDown',' ','Enter'].includes(e.key)){if(e.key==='Enter'&&e.target.closest('button,a'))return;e.preventDefault();go(1)}
-  if(['ArrowUp','ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(-1)}
- });
- ink();design();render();
-}
-</script>
 </body></html>
